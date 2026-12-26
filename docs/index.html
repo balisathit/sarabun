@@ -79,7 +79,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 .pp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));max-height:230px;overflow:auto;border:2px solid var(--ink);border-radius:14px;padding:6px 12px}.pp label{display:flex;gap:9px;align-items:center;font-weight:400;min-height:40px;font-size:15px}
 .tip{background:var(--pt);border-radius:14px;padding:12px;display:grid;gap:10px}
 #toast{position:fixed;left:50%;bottom:110px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;font-weight:600;z-index:60;max-width:90vw;width:max-content}
-.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1.5px dashed var(--line)}.set .btn,.set .chip{flex:none}.set:first-of-type{border-top:0}
+.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1.5px dashed var(--line)}.set .btn,.set .chip,.set>b{flex:none}.set>b{align-self:flex-start}.set:first-of-type{border-top:0}
 .spin{display:inline-block;width:1em;height:1em;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-.15em}@keyframes sp{to{transform:rotate(360deg)}}
 .err{background:var(--redt);border:2px solid var(--ink);border-radius:14px;padding:10px 14px;font-weight:600}.btn:disabled{opacity:.55;cursor:progress}.line{background:#06C755;color:#fff}
 #upd{position:fixed;top:10px;right:10px;z-index:50;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:3px 11px;font-size:12.5px}
@@ -90,7 +90,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 <dialog id="dlg"></dialog><div id="upd" hidden><span class="spin"></span> กำลังอัปเดต</div><div id="toast" role="status" hidden></div>
 <script>{
 const API = 'https://script.google.com/macros/s/AKfycby3yyIVyQxAxgoCT7fEcNhlTK9M8CcIko9XzEIEUPEEfK5yazLv5vvNQa4wphAgAIZ7rA/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบสารบรรณ"
-const NFC = '/nfc-attendance/', VER = '2569-12-26b';
+const NFC = '/nfc-attendance/', VER = '2569-12-26c';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
