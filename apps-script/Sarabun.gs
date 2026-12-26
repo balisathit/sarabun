@@ -17,14 +17,14 @@ const LIVE_FOLDER = '1YeF-ek6UWCcKGpQO4oHjLncwxnetZp3L';
 const NFC_API = 'https://script.google.com/macros/s/AKfycbwCg4F2MIu7Ge8zfzWSkV4qe7f4RK8WrN6d89D5ZH4WZ4TePln5mbQ9XbBFiCxkZ2tF/exec';
 const WEB = 'https://balisathit.github.io/sarabun/';
 const OFFICER_EMAIL = 'k.phetsamai@gmail.com';
-const SH_DOC = 'Database', SH_TEACHER = 'Teachers', SH_TYPE = 'DocTypes', SH_VIEW = 'ViewLogs', SH_ACT = 'ActivityLog';
+const SH_DOC = 'Database', SH_TEACHER = 'Teachers', SH_TYPE = 'DocTypes', SH_VIEW = 'ViewLogs', SH_ACT = 'ActivityLog', SH_READ = 'ReadLog';
 const DEPTS = ['บริหารงานวิชาการ', 'บริหารงานงบประมาณ', 'บริหารงานบุคคล', 'บริหารงานทั่วไป', 'ฝ่ายกิจการนักเรียน'];
 const ALL = 'ทั้งหมด', MAX_FILE = 15 * 1024 * 1024;
 const MIME = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
 // คอลัมน์แท็บ Database (เริ่ม 0)
-const D = { ID: 0, REQ: 1, REQNO: 2, BY: 3, DEP: 4, TYPE: 5, SUBJ: 6, ST: 7, NO: 8, DATE: 9, FILE: 10, CMD: 11, RESP: 12, CDATE: 13, FROM: 14, TO: 15, RUN: 16, A1: 17, A2: 18, CAL: 19 };
-const DW = 20;
-const HEAD_FIX = { 14: 'วันที่ออกคำสั่ง', 15: 'ผู้ส่ง', 16: 'ถึง', 17: 'RunningNumber', 18: 'วันปฏิบัติเริ่มต้น', 19: 'วันปฏิบัติสิ้นสุด', 20: 'ปฏิทิน (ระบบใช้)' };
+const D = { ID: 0, REQ: 1, REQNO: 2, BY: 3, DEP: 4, TYPE: 5, SUBJ: 6, ST: 7, NO: 8, DATE: 9, FILE: 10, CMD: 11, RESP: 12, CDATE: 13, FROM: 14, TO: 15, RUN: 16, A1: 17, A2: 18, CAL: 19, NOTI: 20, FAT: 21, NOF: 22 };
+const DW = 23;
+const HEAD_FIX = { 14: 'วันที่ออกคำสั่ง', 15: 'ผู้ส่ง', 16: 'ถึง', 17: 'RunningNumber', 18: 'วันปฏิบัติเริ่มต้น', 19: 'วันปฏิบัติสิ้นสุด', 20: 'ปฏิทิน (ระบบใช้)', 21: 'แจ้งผู้รับผิดชอบเมื่อ', 22: 'แนบไฟล์เมื่อ', 23: 'ไม่ต้องมีไฟล์' };
 
 /* ========================= ติดตั้ง / สลับโหมด (กด Run เองใน Apps Script) ========================= */
 const prop_ = () => PropertiesService.getScriptProperties();
@@ -75,8 +75,8 @@ function doPost(e) {
   } catch (err) { return json_({ ok: false, error: String(err.message || err), code: err.code || '' }); }
 }
 const ACTIONS = {
-  boot: { fn: boot_ }, request: { fn: request_ }, open: { fn: open_ },
-  update: { fn: update_, role: 'officer' },
+  boot: { fn: boot_ }, request: { fn: request_ }, open: { fn: open_ }, read: { fn: read_ },
+  update: { fn: update_, role: 'officer' }, nofile: { fn: nofile_, role: 'officer' },
   remove: { fn: remove_, role: 'admin' }, admin: { fn: adminInfo_, role: 'admin' }, setType: { fn: setType_, role: 'admin' }, delType: { fn: delType_, role: 'admin' },
   setTeacher: { fn: setTeacher_, role: 'admin' }, delTeacher: { fn: delTeacher_, role: 'admin' }, backup: { fn: backup_, role: 'admin' }
 };
@@ -89,6 +89,10 @@ function sh_(name, head) {
   if (!s) { if (!head) throw new Error('ไม่พบแท็บ ' + name); s = ss_().insertSheet(name); s.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold'); s.setFrozenRows(1); }
   return s;
 }
+// หัวคอลัมน์ที่เพิ่มในรุ่นใหม่ → เติมให้เองครั้งแรกที่มีการเขียน
+function ensureHead_() { const k = 'HEAD' + DW + ':' + ss_().getId(), pr = prop_(); if (pr.getProperty(k)) return; fixHead_(ss_()); pr.setProperty(k, '1'); }
+function stamp_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'); }
+function stampOf_(v) { return v instanceof Date ? Utilities.formatDate(v, TZ, 'yyyy-MM-dd HH:mm:ss') : String(v || ''); }
 function rows_(s, w) { const n = s.getLastRow(); return n < 2 ? [] : s.getRange(2, 1, n - 1, w).getValues(); }
 function day_(v) { if (v instanceof Date) return Utilities.formatDate(v, TZ, 'yyyy-MM-dd'); const m = /^\d{4}-\d{2}-\d{2}/.exec(String(v || '')); return m ? m[0] : ''; }
 function isDay_(v) { v = String(v || ''); return /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v + 'T00:00:00Z')) ? v : ''; }
@@ -145,10 +149,41 @@ function docRows_() { return rows_(sh_(SH_DOC), DW); }
 function resp_(v) { return String(v || '').split(',').map(x => x.trim()).filter(x => x); }
 function isMine_(r, me) { return resp_(r[D.RESP]).some(x => x === ALL || x === me.name || (me.dep && x === 'ฝ่าย' + me.dep)); }
 function canOpen_(r, me) { return me.officer || r[D.TYPE] === 'คำสั่ง' || r[D.TYPE] === 'ประกาศ' || String(r[D.BY]).trim() === me.name || isMine_(r, me); }
-function out_(r, me) {
+/* อ่านแล้ว/ยังไม่อ่าน: เก็บในแท็บ ReadLog (ใคร · ฉบับไหน · เมื่อไร)
+ * "ใหม่" = ถูกระบุเป็นผู้รับผิดชอบผ่านระบบใหม่แล้วยังไม่เคยเปิด หรือมีไฟล์แนบใหม่หลังเปิดครั้งล่าสุด · หนังสือเก่าก่อนหน้านี้ไม่นับ */
+function reads_(me) {
+  const s = ss_().getSheetByName(SH_READ), o = {};
+  if (s) rows_(s, 3).forEach(r => { if (String(r[0]) === me.key) { const at = stampOf_(r[2]); if (!o[r[1]] || o[r[1]] < at) o[r[1]] = at; } });
+  return o;
+}
+function mark_(me, ids) {
+  if (!ids.length) return;
+  const at = stamp_(), s = sh_(SH_READ, ['รหัสผู้อ่าน', 'ID เอกสาร', 'เมื่อ']);
+  lock_(() => { const n = s.getLastRow() + 1; if (n + ids.length > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), ids.length + 200); s.getRange(n, 1, ids.length, 3).setValues(ids.map(x => [me.key, x, at])); });
+}
+function read_(p, me) {
+  const want = (Array.isArray(p.ids) ? p.ids : []).map(String).slice(0, 300);
+  mark_(me, docRows_().filter(r => want.indexOf(String(r[D.ID])) >= 0 && isMine_(r, me)).map(r => String(r[D.ID])));
+  return {};
+}
+function isNew_(r, me, reads) { const n = stampOf_(r[D.NOTI]), at = reads[String(r[D.ID])], f = stampOf_(r[D.FAT]); return !!n && isMine_(r, me) && (!at || (!!f && at < f)); }
+// "ฉบับนี้ไม่ต้องมีไฟล์" → ออกจากรายการรอแนบไฟล์ (เปลี่ยนกลับได้)
+function nofile_(p, me) {
+  const want = (Array.isArray(p.ids) ? p.ids : []).map(String).slice(0, 500), on = !!p.on;
+  ensureHead_();
+  const done = lock_(() => {
+    const rows = docRows_(), hit = [];
+    rows.forEach((r, i) => { if (want.indexOf(String(r[D.ID])) >= 0 && !link_(r[D.FILE]) && (r[D.NOF] === true) !== on) hit.push(i); });
+    if (hit.length) sh_(SH_DOC).getRange(2, D.NOF + 1, rows.length, 1).setValues(rows.map((r, i) => [hit.indexOf(i) >= 0 ? on : r[D.NOF]]));
+    return hit.map(i => String(rows[i][D.NO]));
+  });
+  if (done.length) act_(me, on ? 'ไม่ต้องมีไฟล์' : 'กลับมารอแนบไฟล์', done[0], done.length > 1 ? done.length + ' ฉบับ: ' + done.join(', ') : '');
+  return { n: done.length };
+}
+function out_(r, me, reads) {
   return { id: String(r[D.ID]), no: String(r[D.NO]), t: String(r[D.TYPE]), s: String(r[D.SUBJ]), by: String(r[D.BY]), dep: String(r[D.DEP]), d: day_(r[D.DATE]), rd: day_(r[D.REQ]),
            from: String(r[D.FROM] || ''), rcv: String(r[D.TO] || ''), cmd: String(r[D.CMD] || ''), cd: day_(r[D.CDATE]), a1: day_(r[D.A1]), a2: day_(r[D.A2]), to: resp_(r[D.RESP]),
-           file: !!link_(r[D.FILE]), can: canOpen_(r, me), mine: isMine_(r, me) };
+           file: !!link_(r[D.FILE]), can: canOpen_(r, me), mine: isMine_(r, me), nf: r[D.NOF] === true, un: !!reads && isNew_(r, me, reads) };
 }
 function link_(v) { const m = /https:\/\/(?:drive|docs)\.google\.com\/[^\s"'<>]+/.exec(String(v || '')); return m ? m[0] : ''; }
 function types_() { return rows_(sh_(SH_TYPE), 4).filter(r => r[0] && r[1]).map(r => ({ id: String(r[0]), n: String(r[1]).trim(), icon: String(r[2] || ''), f: String(r[3] || '').trim() || '{run_th}/{year_th}' })); }
@@ -164,10 +199,10 @@ function fmtNo_(f, run, year) { return f.replace(/{run}/g, run).replace(/{run_th
 function thisYear_() { return Number(Utilities.formatDate(new Date(), TZ, 'yyyy')); }
 
 function boot_(p, me) {
-  const rows = docRows_().filter(r => r[D.ID]), y = thisYear_();
-  return { me: { name: me.name, dep: me.dep, role: me.role, matched: me.matched }, live: isLive_(), depts: DEPTS, today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'),
+  const rows = docRows_().filter(r => r[D.ID]), y = thisYear_(), reads = reads_(me);
+  return { v: 2, me: { name: me.name, dep: me.dep, role: me.role, matched: me.matched }, live: isLive_(), depts: DEPTS, today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'),
            types: types_().map(t => Object.assign(t, { next: fmtNo_(t.f, nextRun_(rows, t.n, y), y) })),
-           people: me.officer ? teachers_().map(t => t.name) : [], docs: rows.reverse().map(r => out_(r, me)) };
+           people: me.officer ? teachers_().map(t => t.name) : [], docs: rows.reverse().map(r => out_(r, me, reads)) };
 }
 function request_(p, me) {
   const type = types_().find(t => t.n === p.t), s = txt_(p.s, 500), d = isDay_(p.d), dep = txt_(p.dep, 60);
@@ -182,7 +217,7 @@ function request_(p, me) {
     const dup = rk && c.get(rk);                    // กดซ้ำ/เน็ตหลุดแล้วส่งใหม่ → ได้เลขเดิม ไม่ออกเลขซ้ำ
     if (dup) return { row: JSON.parse(dup), dup: true };
     const sh = sh_(SH_DOC), y = thisYear_(), run = nextRun_(docRows_(), type.n, y), no = fmtNo_(type.f, run, y);
-    const row = [Utilities.getUuid(), new Date(), '-', by, dep, type.n, safe_(s), 'ออกเลขแล้ว', "'" + no, d, '', '', '', '', safe_(txt_(p.from)), safe_(txt_(p.rcv)), run, '', '', ''];
+    const row = [Utilities.getUuid(), new Date(), '-', by, dep, type.n, safe_(s), 'ออกเลขแล้ว', "'" + no, d, '', '', '', '', safe_(txt_(p.from)), safe_(txt_(p.rcv)), run, '', '', '', '', '', ''];
     const at = sh.getLastRow() + 1;
     if (at > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 20);
     sh.getRange(at, 1, 1, DW).setValues([row]);
@@ -209,6 +244,7 @@ function open_(p, me) {
   if (!canOpen_(r, me)) throw new Error('ท่านไม่มีสิทธิ์เปิดไฟล์นี้');
   const n = new Date(), f = x => Utilities.formatDate(n, TZ, x);
   try { sh_(SH_VIEW).appendRow([f('dd/MM/') + (Number(f('yyyy')) + 543) + ' เวลา ' + f('HH:mm:ss') + ' น.', me.name, safe_(r[D.TYPE] + ' ' + r[D.NO] + ' ' + r[D.SUBJ]), url]); } catch (e) {}
+  if (isMine_(r, me)) mark_(me, [String(r[D.ID])]);
   return { url };
 }
 function update_(p, me) {
@@ -225,6 +261,7 @@ function update_(p, me) {
   const cmd = !p.cmd || names.indexOf(p.cmd) >= 0 || p.cmd === String(cur[D.CMD]) ? txt_(p.cmd) : String(cur[D.CMD]);
   let url = '';
   if (p.file) url = saveFile_(p.file);
+  ensureHead_();
   const row = lock_(() => {
     const { rows, i, r, at } = find_(p.id), y = reqYear_(r);
     if (rows.some((x, j) => j !== i && String(x[D.TYPE]) === p.t && reqYear_(x) === y && ar_(x[D.NO]) === ar_(no))) throw new Error('เลขที่ ' + no + ' มีอยู่แล้วในประเภทนี้');
@@ -232,10 +269,15 @@ function update_(p, me) {
     const n = r.slice();
     n[D.BY] = by; n[D.DEP] = dep; n[D.TYPE] = p.t; n[D.SUBJ] = s; n[D.NO] = no; n[D.DATE] = d; n[D.CMD] = cmd; n[D.RESP] = to.join(', '); n[D.CDATE] = isDay_(p.cd);
     n[D.FROM] = txt_(p.from); n[D.TO] = txt_(p.rcv); n[D.RUN] = run || ''; n[D.A1] = a1; n[D.A2] = a2; if (url) n[D.FILE] = url;
+    const had = resp_(r[D.RESP]), now = stamp_();
+    if (to.length && (url || to.some(x => had.indexOf(x) < 0))) n[D.NOTI] = now;
+    if (url) { n[D.FAT] = now; n[D.NOF] = ''; } else if (typeof p.nf === 'boolean') n[D.NOF] = p.nf && !link_(r[D.FILE]) ? true : '';
+    n[D.NOTI] = stampOf_(n[D.NOTI]); n[D.FAT] = stampOf_(n[D.FAT]);
     const w = n.slice(D.BY); w[D.NO - D.BY] = "'" + no; [D.SUBJ, D.FROM, D.TO].forEach(k => { w[k - D.BY] = safe_(n[k]); });
     sh_(SH_DOC).getRange(at, D.BY + 1, 1, w.length).setValues([w]);
     return n;
   });
+  if (isMine_(row, me)) mark_(me, [String(row[D.ID])]);          // คนที่บันทึกเอง ถือว่าเห็นแล้ว
   const warn = [];
   const emails = to.length ? emailsOf_(to) : [];
   try { const cal = calendar_(row, emails); if (cal !== String(row[D.CAL] || '')) { row[D.CAL] = cal; lock_(() => { sh_(SH_DOC).getRange(find_(p.id).at, D.CAL + 1).setValue(cal); }); } } catch (e) { warn.push('ลงปฏิทินไม่สำเร็จ'); }

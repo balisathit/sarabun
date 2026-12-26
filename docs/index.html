@@ -31,7 +31,7 @@ header{background:linear-gradient(135deg,#00897b,#00594f);color:#fff;border-bott
 .hd,.pr{max-width:1180px;margin-inline:auto}.tabs,main{max-width:calc(1180px + 8vw);margin-inline:auto}.hd{display:flex;gap:12px;align-items:center}
 .hd img{width:58px;height:58px;border-radius:50%;background:#fff;border:3px solid var(--gold);flex:none}.hd h1{font-size:23px}.hd p{font-size:14px;font-weight:600}
 .pr{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.pill{font-size:13.5px;font-weight:600;border:2px solid var(--ink);border-radius:99px;padding:2px 12px;background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--ink);min-height:32px}
-.pill.g{background:var(--gold)}
+.pill.g{background:var(--gold);margin-left:auto;flex:none;align-self:flex-start}
 .demo{background:var(--goldt);border-bottom:2px solid var(--ink);padding:8px max(4vw,16px);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;font-weight:600}
 .seg{display:inline-flex;gap:3px;padding:3px;border:2px solid var(--ink);border-radius:14px;background:#fff}.seg button{border:0;background:none;border-radius:10px;padding:5px 12px;font-weight:600;min-height:34px}.seg .on{background:var(--p);color:#fff}
 .tabs{padding:16px max(4vw,16px) 0;display:flex;gap:8px;flex-wrap:wrap}.tabs button{font-weight:600;border:var(--bw) solid var(--ink);background:#fff;border-radius:99px;padding:7px 20px;box-shadow:0 3px 0 var(--ink)}.tabs .on{background:var(--p);color:#fff}
@@ -40,11 +40,11 @@ main{padding:16px max(4vw,16px) 40px}
 .bnav:empty{display:none!important}.bnav button{border:0;background:none;font-size:12px;font-weight:600;color:var(--mute);display:grid;justify-items:center;gap:2px;min-height:52px;padding:0;white-space:nowrap}
 svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bnav .on{color:var(--pd)}.bnav .on span{background:var(--pt);border-radius:99px;padding:0 8px}
-@media(max-width:800px){.tabs{display:none}.bnav{display:grid}main{padding-bottom:120px}.hd img{width:48px;height:48px}.hd h1{font-size:20px}}
+@media(max-width:800px){.tabs{display:none}.bnav{display:grid}main{padding-bottom:120px}header{padding-block:9px 10px}.hd{gap:10px}.hd img{width:42px;height:42px}.hd h1{font-size:18px}.hd p{font-size:12.5px;line-height:1.35}.pr{margin-top:7px}.pr .pill{font-size:12.5px;padding:1px 11px;min-height:30px}}
 </style>
 <div class="demo" id="test" hidden>โหมดทดสอบ · ใช้สำเนาทะเบียน เลขที่ออกตอนนี้ยังใช้จริงไม่ได้</div>
-<header><div class="hd"><img src="logo.png" alt="ตราโรงเรียน"><div><h1>ระบบสารบรรณ</h1><p>โรงเรียนบาลีสาธิตศึกษา มจร วข.เชียงใหม่</p></div></div>
-<div class="pr"><button class="pill" id="me" hidden></button><button class="pill g" id="fs" aria-label="ขนาดตัวหนังสือ">ก ก+</button></div></header>
+<header><div class="hd"><img src="logo.png" alt="ตราโรงเรียน"><div><h1>ระบบสารบรรณ</h1><p>โรงเรียนบาลีสาธิตศึกษา มจร วข.เชียงใหม่</p></div><button class="pill g" id="fs" aria-label="ขนาดตัวหนังสือ">ก ก+</button></div>
+<div class="pr"><button class="pill" id="me" hidden></button></div></header>
 <nav class="tabs" id="tabs"></nav>
 <style>
 .card{background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
@@ -62,7 +62,8 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.1;stro
 .d{display:grid;grid-template-columns:172px 92px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:11px 0;border-top:1.5px dashed var(--line)}.d:first-child{border-top:0}
 .d .no{font:500 16px/1.3 Mitr;color:var(--pd);overflow-wrap:anywhere}.d .dt{font-size:14px;color:var(--mute);white-space:nowrap}.d .s{font-weight:600;line-height:1.4}.d .a{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .d.c{grid-template-columns:minmax(0,1fr) auto}.d.c .s{grid-column:1/-1}
-@media(max-width:700px){.d{grid-template-columns:minmax(0,1fr) auto}.d .s,.d .a{grid-column:1/-1}.d .a{justify-content:flex-start}}
+@media(max-width:900px){.d{grid-template-columns:minmax(0,1fr) auto}.d .s,.d .a{grid-column:1/-1}.d .a{justify-content:flex-start}}
+.cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.6;max-height:calc(3.2em - 3px)}.new{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:12px;font-weight:600;padding:0 8px;line-height:1.6}.bnav button{position:relative}.bnav .new{position:absolute;top:-2px;left:calc(50% + 6px);padding:0 5px;font-size:11px}.tabs .new{margin-left:6px}.wa{display:grid;justify-items:center;gap:2px;flex:none}.wa .link{font-size:13px;min-height:34px}
 .chip{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid var(--ink);border-radius:99px;padding:0 9px;white-space:nowrap}
 .f{display:grid;gap:14px}.f label,.fl{font-weight:600;font-size:14.5px;display:grid;gap:5px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}}
 input,select{font-size:16px;font-weight:400;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;min-height:46px;width:100%}
@@ -79,7 +80,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 .pp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));max-height:230px;overflow:auto;border:2px solid var(--ink);border-radius:14px;padding:6px 12px}.pp label{display:flex;gap:9px;align-items:center;font-weight:400;min-height:40px;font-size:15px}
 .tip{background:var(--pt);border-radius:14px;padding:12px;display:grid;gap:10px}
 #toast{position:fixed;left:50%;bottom:110px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;font-weight:600;z-index:60;max-width:90vw;width:max-content}
-.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1.5px dashed var(--line)}.set .btn,.set .chip,.set>b{flex:none}.set>b{align-self:flex-start}.set:first-of-type{border-top:0}
+.set>.cl{min-width:60px}.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1.5px dashed var(--line)}.set .btn,.set .chip,.set>b{flex:none}.set>b{align-self:flex-start}.set:first-of-type{border-top:0}
 .spin{display:inline-block;width:1em;height:1em;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-.15em}@keyframes sp{to{transform:rotate(360deg)}}
 .err{background:var(--redt);border:2px solid var(--ink);border-radius:14px;padding:10px 14px;font-weight:600}.btn:disabled{opacity:.55;cursor:progress}.line{background:#06C755;color:#fff}
 #upd{position:fixed;top:10px;right:10px;z-index:50;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:3px 11px;font-size:12.5px}
@@ -90,7 +91,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 <dialog id="dlg"></dialog><div id="upd" hidden><span class="spin"></span> กำลังอัปเดต</div><div id="toast" role="status" hidden></div>
 <script>{
 const API = 'https://script.google.com/macros/s/AKfycby3yyIVyQxAxgoCT7fEcNhlTK9M8CcIko9XzEIEUPEEfK5yazLv5vvNQa4wphAgAIZ7rA/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบสารบรรณ"
-const NFC = '/nfc-attendance/', VER = '2569-12-26c';
+const NFC = '/nfc-attendance/', VER = '2569-12-26d';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -112,6 +113,7 @@ const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}<
 const LOOK = { 'หนังสือส่ง': ['out', '#bfe3dc'], 'หนังสือรับ': ['inn', '#cfe0fa'], 'คำสั่ง': ['ord', '#ffe3a3'], 'ประกาศ': ['ann', '#ffd0c2'], 'บันทึกข้อความรับ': ['memo', '#e2d6f7'], 'บันทึกข้อความภายใน': ['memo', '#dcecb8'] };
 const look = n => LOOK[n] || ['file', '#e6e9e8'];
 const isSR = n => /^หนังสือ(รับ|ส่ง)|^บันทึกข้อความ/.test(n);                             // มีช่อง จาก/ถึง
+const short = n => String(n).replace(/^บันทึกข้อความ/, 'บันทึก');                         // ชื่อสั้นบนจอ (ในทะเบียนยังเป็นชื่อเต็ม)
 const hasAct = n => n === 'คำสั่ง' || n === 'หนังสือรับ';                                 // มีวันปฏิบัติ
 const dep = d => /^ฝ่ายฝ่าย/.test(d) ? d.slice(4) : d;
 
@@ -146,53 +148,60 @@ const goLogin = () => { location.href = NFC + '?next=sarabun&p=' + S.pg; };
 /* ---------- ชิ้นส่วนหน้าจอ ---------- */
 const PG = [['home', 'หน้าหลัก'], ['ask', 'ขอเลข'], ['find', 'ค้นเอกสาร'], ['mine', 'ถึงฉัน'], ['sum', 'สรุป', officer], ['adm', 'จัดการ', admin]];
 const pages = () => PG.filter(p => !p[2] || p[2]());
-const chip = n => `<span class="chip" style="background:${look(n)[1]};color:var(--ink)">${esc(n)}</span>`;
-const lk = r => r.file ? r.can ? `<button class="btn sm pri" data-open="${esc(r.id)}">${ic('file')}เปิดไฟล์</button>` : `<span class="small muted" style="display:flex;gap:4px;align-items:center">${ic('lock')}จำกัดสิทธิ์</span>` : '<span class="small muted">ยังไม่มีไฟล์</span>';
-const row = r => `<div class="d"><span class="no">${esc(r.no)}</span><span class="dt">${td(r.d)}</span><div class="s">${esc(r.s)}<div class="small muted" style="font-weight:400">${chip(r.t)} ${esc(r.by)}${r.a1 ? ' · วันปฏิบัติ ' + span(r) : ''}</div></div>
-  <div class="a">${lk(r)}<button class="btn sm" data-view="${esc(r.id)}">ดู</button>${officer() ? `<button class="btn sm" data-edit="${esc(r.id)}">แก้ไข</button>` : ''}</div></div>`;
-const mini = r => `<div class="d c" data-view="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer"><span class="no">${esc(r.no)}</span><span>${chip(r.t)}</span><div class="s">${esc(r.s)}<div class="small muted" style="font-weight:400">${td(r.d)}${r.a1 ? ' · วันปฏิบัติ ' + span(r) : ''}</div></div></div>`;
-const wait = L => L.map(r => `<div class="set"><span><b class="mitr">${esc(r.no)}</b> ${esc(r.s)}</span><button class="btn sm" data-edit="${esc(r.id)}">แนบไฟล์</button></div>`).join('');
-const types = on => `<div class="types">${B.types.map(t => `<button data-type="${esc(t.n)}" class="${on === t.n ? 'on' : ''}" ${on ? `aria-pressed="${on === t.n}"` : ''}><b style="background:${look(t.n)[1]}">${ic(look(t.n)[0])}</b>${esc(t.n)}</button>`).join('')}</div>`;
+const chip = n => `<span class="chip" style="background:${look(n)[1]};color:var(--ink)">${esc(short(n))}</span>`;
+const lk = r => r.file ? r.can ? `<button class="btn sm pri" data-open="${esc(r.id)}">${ic('file')}เปิดไฟล์</button>` : `<span class="small muted" style="display:flex;gap:4px;align-items:center">${ic('lock')}จำกัดสิทธิ์</span>` : `<span class="small muted">${r.nf ? 'ไม่ต้องมีไฟล์' : 'ยังไม่มีไฟล์'}</span>`;
+const badge = r => r.un ? ' <span class="new">ใหม่</span>' : '';
+const v2 = () => B.v >= 2;                                                              // เซิร์ฟเวอร์รุ่นที่รู้จัก อ่านแล้ว/ไม่ต้องมีไฟล์
+const row = r => `<div class="d"><span class="no">${esc(r.no)}${badge(r)}</span><span class="dt">${td(r.d)}</span><div class="s">${esc(r.s)}<div class="small muted" style="font-weight:400">${chip(r.t)} ${esc(r.by)}${r.a1 ? ' · วันปฏิบัติ ' + span(r) : ''}</div></div>
+  <div class="a">${lk(r)}${S.nf && S.pg === 'find' && !r.file ? `<button class="btn sm" data-nofl="${esc(r.id)}">ไม่ต้องมีไฟล์</button>` : ''}<button class="btn sm" data-view="${esc(r.id)}">ดู</button>${officer() ? `<button class="btn sm" data-edit="${esc(r.id)}">แก้ไข</button>` : ''}</div></div>`;
+const mini = r => `<div class="d c" data-view="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer"><span class="no">${esc(r.no)}${badge(r)}</span><span>${chip(r.t)}</span><div class="s"><div class="cl">${esc(r.s)}</div><div class="small muted" style="font-weight:400">${td(r.d)}${r.a1 ? ' · วันปฏิบัติ ' + span(r) : ''}</div></div></div>`;
+const wait = L => L.map(r => `<div class="set"><span class="cl"><b class="mitr">${esc(r.no)}</b> ${esc(r.s)}</span><span class="wa"><button class="btn sm" data-edit="${esc(r.id)}">แนบไฟล์</button>${v2() ? `<button class="link" data-nofl="${esc(r.id)}">ไม่ต้องมีไฟล์</button>` : ''}</span></div>`).join('');
+const types = on => `<div class="types">${B.types.map(t => `<button data-type="${esc(t.n)}" class="${on === t.n ? 'on' : ''}" ${on ? `aria-pressed="${on === t.n}"` : ''}><b style="background:${look(t.n)[1]}">${ic(look(t.n)[0])}</b>${esc(short(t.n))}</button>`).join('')}</div>`;
 const date = (id, v) => `<span class="dw"><input type="date" id="${id}" value="${esc(v || '')}"><span><span>${td(v)}</span>${ic('cal')}</span></span>`;
 const opt = (a, v, h) => (h ? `<option value="">${h}</option>` : '') + a.map(x => `<option value="${esc(x)}" ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
 const more = (L, n) => L.length > n ? `<button class="btn" id="mr" style="width:100%;margin-top:10px">แสดงเพิ่ม (เหลือ ${L.length - n})</button>` : '';
-const noFile = () => B.docs.filter(r => !r.file);
+const noFile = () => B.docs.filter(r => !r.file && !r.nf);
+const soon = r => (r.a2 || r.a1) >= today(), news = () => B.docs.filter(r => r.un);
 
+function found() {
+  const q = ar(S.q).toLowerCase().trim();
+  return B.docs.filter(r => (!S.ft || r.t === S.ft) && (!S.fd || r.dep === S.fd) && (!S.nf || (!r.file && !r.nf)) && (!q || ar(r.no + ' ' + r.s + ' ' + r.by + ' ' + r.from + ' ' + r.rcv).toLowerCase().includes(q)));
+}
 const V = {
   home() {
-    const mine = B.docs.filter(r => r.mine), nf = noFile(), y = today().slice(0, 4), nfy = nf.filter(r => r.rd.slice(0, 4) === y);
+    const mine = B.docs.filter(r => r.mine), nf = noFile(), y = today().slice(0, 4), nfy = nf.filter(r => r.rd.slice(0, 4) === y), un = news();
+    const top = v2() ? [...un, ...mine.filter(r => !r.un && r.a1 && soon(r)).sort((a, b) => a.a1.localeCompare(b.a1))] : mine.slice(0, 4);
     return `${B.me.matched ? '' : '<div class="err" style="margin-bottom:14px">ชื่อของท่านยังไม่ตรงกับรายชื่อในระบบสารบรรณ จึงยังไม่เห็นหนังสือถึงท่าน กรุณาแจ้งเจ้าหน้าที่สารบรรณ</div>'}<section class="card"><h2 style="margin-bottom:10px">ขอเลขหนังสือ</h2>${types()}</section>
-    <div class="two"><section class="card"><div class="ch"><h2>ถึงฉัน</h2>${mine.length ? `<button class="link" data-go="mine">ดูทั้งหมด ${mine.length} เรื่อง</button>` : ''}</div>${mine.slice(0, 4).map(mini).join('') || '<p class="empty">ยังไม่มีหนังสือถึงท่าน</p>'}</section>
-    <div>${officer() && nfy.length ? `<section class="card" style="background:var(--goldt)"><h2>รอแนบไฟล์ ${nfy.length} ฉบับ</h2>${wait(nfy.slice(0, 3))}${nfy.length > 3 ? '<button class="link" data-nofile>ดูทั้งหมด</button>' : ''}</section>` : ''}
-    <section class="card"><div class="ch"><h2>คำสั่งล่าสุด</h2><button class="link" data-find="คำสั่ง">ดูทั้งหมด</button></div>${B.docs.filter(r => r.t === 'คำสั่ง').slice(0, 3).map(r => `<div class="set" data-view="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer;justify-content:flex-start"><b class="mitr" style="color:var(--pd);white-space:nowrap">${esc(r.no)}</b><span>${esc(r.s)}</span></div>`).join('') || '<p class="empty">ยังไม่มีคำสั่ง</p>'}</section></div></div>`;
+    <div class="two"><div>${officer() && nfy.length ? `<section class="card" style="background:var(--goldt)"><h2>รอแนบไฟล์ ${nfy.length} ฉบับ</h2>${wait(nfy.slice(0, 3))}${nfy.length > 3 ? '<button class="link" data-nofile>ดูทั้งหมด</button>' : ''}</section>` : ''}
+    <section class="card"><div class="ch"><h2>ถึงฉัน${un.length ? ` <span class="new">ใหม่ ${un.length}</span>` : ''}</h2>${mine.length ? `<button class="link" data-go="mine">ดูทั้งหมด ${mine.length}</button>` : ''}</div>${top.slice(0, 5).map(mini).join('') || `<p class="empty">${mine.length ? 'ไม่มีเรื่องใหม่ และไม่มีกำหนดที่ใกล้ถึง' : 'ยังไม่มีหนังสือถึงท่าน'}</p>`}</section></div>
+    <div><section class="card"><div class="ch"><h2>คำสั่งล่าสุด</h2><button class="link" data-find="คำสั่ง">ดูทั้งหมด</button></div>${B.docs.filter(r => r.t === 'คำสั่ง').slice(0, 3).map(r => `<div class="set" data-view="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer;justify-content:flex-start"><b class="mitr" style="color:var(--pd);white-space:nowrap">${esc(r.no)}</b><span class="cl">${esc(r.s)}</span></div>`).join('') || '<p class="empty">ยังไม่มีคำสั่ง</p>'}</section></div></div>`;
   },
   ask() {
     const f = S.form, r = S.done;
     if (r) return `<section class="card" style="max-width:640px;margin-inline:auto"><h2 style="margin-bottom:12px">ออกเลขเรียบร้อย</h2><div class="big"><span>${esc(r.t)} เลขที่</span><b>${esc(r.no)}</b></div><dl><dt>เรื่อง</dt><dd>${esc(r.s)}</dd><dt>ผู้ขอ</dt><dd>${esc(r.by)}</dd><dt>ลงวันที่</dt><dd>${td(r.d)}</dd></dl>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="cp">คัดลอกเลข</button>${officer() ? `<button class="btn" data-edit="${esc(r.id)}">แนบไฟล์ / ผู้รับผิดชอบ</button>` : ''}<button class="btn" id="again">ขอเลขอีก</button></div></section>`;
-    if (!B.types.some(t => t.n === f.t)) f.t = (B.types[0] || {}).n || '';
+    if (!B.types.some(t => t.n === f.t)) return `<section class="card"><h2>เลือกประเภทที่จะขอเลข</h2><p class="small muted" style="margin:4px 0 12px">เลขที่ออกเป็นเลขจริง เลือกให้ตรงก่อนกรอก</p>${types()}</section>`;
     const D0 = f.dep || B.me.dep, last = B.docs.filter(x => x.t === f.t).slice(0, 4);
-    return `<section class="card"><h2 style="margin-bottom:10px">เลือกประเภท</h2>${types(f.t)}</section><div class="two"><form class="card f" id="fm"><h2>ขอเลข${esc(f.t)}</h2>
+    return `<div class="two"><form class="card f" id="fm"><div class="ch" style="margin:0"><h2 style="display:flex;gap:10px;align-items:center"><span style="width:40px;height:40px;flex:none;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:${look(f.t)[1]}">${ic(look(f.t)[0])}</span>ขอเลข${esc(f.t)}</h2><button class="btn sm" type="button" id="chg">เปลี่ยน</button></div>
       ${officer() ? `<label>ผู้ขอ<select id="by">${opt([B.me.name, ...B.people.filter(x => x !== B.me.name)], f.by || B.me.name)}</select></label>` : `<p class="small muted">ผู้ขอ: <b>${esc(B.me.name)}</b> (ใส่ให้จากบัญชี LINE)</p>`}
       <label>เรื่อง<input id="s" value="${esc(f.s)}" maxlength="500" placeholder="ชื่อเรื่องตามหนังสือ" required></label><div class="g2"><label>ลงวันที่${date('d', f.d)}</label><label>ฝ่าย<select id="dep" required>${opt(B.depts, D0, 'เลือกฝ่าย')}</select></label></div>
       ${isSR(f.t) ? `<div class="g2"><label>จาก<input id="from" maxlength="200" value="${esc(f.from)}"></label><label>ถึง<input id="rcv" maxlength="200" value="${esc(f.rcv)}"></label></div>` : ''}
       <div id="fe"></div><button class="btn pri" id="sv">ออกเลข${esc(f.t)}</button></form><section class="card"><h2>เลขล่าสุด</h2>${last.map(mini).join('') || '<p class="empty">ยังไม่มีเลขในประเภทนี้</p>'}</section></div>`;
   },
   find() {
-    const q = ar(S.q).toLowerCase().trim();
-    const L = B.docs.filter(r => (!S.ft || r.t === S.ft) && (!S.fd || r.dep === S.fd) && (!S.nf || !r.file) && (!q || ar(r.no + ' ' + r.s + ' ' + r.by + ' ' + r.from + ' ' + r.rcv).toLowerCase().includes(q)));
+    const L = found();
     return `<div class="flt"><input id="q" type="search" aria-label="ค้นหา" placeholder="ค้นเลขที่ เรื่อง หรือผู้ขอ" value="${esc(S.q)}"><select id="ft" aria-label="ประเภท">${opt(B.types.map(t => t.n), S.ft, 'ทุกประเภท')}</select><select id="fd" aria-label="ฝ่าย">${opt(B.depts, S.fd, 'ทุกฝ่าย')}</select></div>
-      <section class="card"><div class="ch"><h2>พบ ${L.length.toLocaleString()} ฉบับ</h2>${S.nf ? '<button class="link" id="nfx">เฉพาะที่รอแนบไฟล์ · ล้าง</button>' : ''}</div>${L.slice(0, S.n).map(row).join('') || '<p class="empty">ไม่พบเอกสาร ลองใช้คำสั้นลง</p>'}${more(L, S.n)}</section>`;
+      <section class="card"><div class="ch"><h2>พบ ${L.length.toLocaleString()} ฉบับ</h2>${S.nf ? '<button class="link" id="nfx">เฉพาะที่รอแนบไฟล์ · ล้าง</button>' : ''}</div>${S.nf && v2() && L.length > 1 ? `<p class="small muted">เลือกประเภทหรือค้นหาให้เหลือเฉพาะที่ไม่ต้องมีไฟล์ แล้วตัดออกทีเดียวได้</p><button class="btn sm" id="nfa" style="margin:6px 0 4px">ไม่ต้องมีไฟล์ทั้ง ${L.length} ฉบับนี้</button>` : ''}${L.slice(0, S.n).map(row).join('') || '<p class="empty">ไม่พบเอกสาร ลองใช้คำสั้นลง</p>'}${more(L, S.n)}</section>`;
   },
   mine() {
-    const L = B.docs.filter(r => r.mine), up = L.filter(r => (r.a2 || r.a1) >= today()).sort((a, b) => a.a1.localeCompare(b.a1)), o = L.filter(r => !up.includes(r));
-    return `${up.length ? `<section class="card"><h2>มีกำหนดปฏิบัติ</h2>${up.map(row).join('')}</section>` : ''}<section class="card"><h2>หนังสือถึงฉัน</h2><p class="small muted">รวมที่ระบุชื่อท่าน ฝ่ายของท่าน และที่ส่งถึงทุกคน</p>${o.slice(0, S.n).map(row).join('') || '<p class="empty">ยังไม่มีหนังสือ</p>'}${more(o, S.n)}</section>`;
+    const all = B.docs.filter(r => r.mine), un = all.filter(r => r.un), L = all.filter(r => !r.un), up = L.filter(r => r.a1 && soon(r)).sort((a, b) => a.a1.localeCompare(b.a1)), o = L.filter(r => !up.includes(r));
+    return `${un.length ? `<section class="card"><div class="ch"><h2>ยังไม่ได้อ่าน <span class="new">${un.length}</span></h2><button class="link" id="ra">อ่านแล้วทั้งหมด</button></div>${un.map(row).join('')}</section>` : ''}${up.length ? `<section class="card"><h2>มีกำหนดปฏิบัติ</h2>${up.map(row).join('')}</section>` : ''}<section class="card"><h2>หนังสือถึงฉัน</h2><p class="small muted">รวมที่ระบุชื่อท่าน ฝ่ายของท่าน และที่ส่งถึงทุกคน</p>${o.slice(0, S.n).map(row).join('') || '<p class="empty">ยังไม่มีหนังสือ</p>'}${more(o, S.n)}</section>`;
   },
   sum() {
     const ys = [...new Set([today().slice(0, 4), ...B.docs.map(r => r.rd.slice(0, 4))])].filter(x => x).sort().reverse(), y = S.yr || ys[0], L = B.docs.filter(r => r.rd.slice(0, 4) === y);
     const m = M.map((_, i) => L.filter(r => +r.d.slice(5, 7) === i + 1).length), mx = Math.max(1, ...m), c = B.types.map(t => L.filter(r => r.t === t.n).length), cx = Math.max(1, ...c), cur = today().slice(0, 7);
     return `<div class="flt" style="grid-template-columns:minmax(0,220px)"><select id="yr" aria-label="ปี">${ys.map(x => `<option value="${x}" ${x === y ? 'selected' : ''}>ปี พ.ศ. ${+x + 543}</option>`).join('')}</select></div>
-      <div class="kp">${[['ออกเลขทั้งปี', L.length], ['เดือนนี้', L.filter(r => r.rd.slice(0, 7) === cur).length], ['คำสั่ง', L.filter(r => r.t === 'คำสั่ง').length], ['รอแนบไฟล์', L.filter(r => !r.file).length]].map(k => `<div class="k">${k[0]}<b>${k[1].toLocaleString()}</b></div>`).join('')}</div>
+      <div class="kp">${[['ออกเลขทั้งปี', L.length], ['เดือนนี้', L.filter(r => r.rd.slice(0, 7) === cur).length], ['คำสั่ง', L.filter(r => r.t === 'คำสั่ง').length], ['รอแนบไฟล์', L.filter(r => !r.file && !r.nf).length]].map(k => `<div class="k">${k[0]}<b>${k[1].toLocaleString()}</b></div>`).join('')}</div>
       <div class="two"><section class="card"><h2 style="margin-bottom:12px">จำนวนหนังสือรายเดือน</h2><div class="bars">${m.map((v, i) => `<div>${v || ''}<i style="height:${v / mx * 165}px;${v ? '' : 'border:0'}"></i><small>${M[i].replaceAll('.', '')}</small></div>`).join('')}</div></section>
       <section class="card"><h2>แยกตามประเภท</h2>${B.types.map((t, i) => `<div class="hb"><span>${esc(t.n)}</span><span style="text-align:right">${c[i]}</span>${c[i] ? `<i style="width:${c[i] / cx * 100}%;background:${look(t.n)[1]}"></i>` : ''}</div>`).join('')}</section></div>`;
   },
@@ -222,10 +231,13 @@ function ask2(btn, text) {      // กดครั้งแรก = ถามย
   if (btn.dataset.sure) return true;
   btn.dataset.sure = '1'; const t = btn.textContent; btn.textContent = text; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; btn.textContent = t; } }, 4000); return false;
 }
+async function setNofile(ids, on) { const r = await api('nofile', { ids, on }); B.docs.forEach(d => { if (ids.includes(d.id) && !d.file) d.nf = on; }); save(); draw(); toast(on ? `ตัดออกจากรายการรอแนบไฟล์แล้ว ${r.n} ฉบับ` : 'กลับมารอแนบไฟล์แล้ว'); }
+function markRead(L) { L = L.filter(r => r.un); if (!L.length) return; L.forEach(r => { r.un = false; }); save(); draw(); api('read', { ids: L.map(r => r.id) }).catch(() => {}); }
 function view(r) {
   if (!r) return;
+  markRead([r]);
   const L = [['ลงวันที่', td(r.d)], ['ผู้ขอ', r.by], ['ฝ่าย', r.dep], ['จาก', r.from], ['ถึง', r.rcv], ['ผู้สั่งการ', r.cmd], ['วันปฏิบัติ', r.a1 ? span(r) : ''], ['ผู้รับผิดชอบ', r.to.map(dep).join(', ')]].filter(x => x[1]);
-  dlg.innerHTML = head(esc(r.no), chip(r.t)) + `<div class="db"><h3>${esc(r.s)}</h3><dl>${L.map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div><div class="df">${officer() ? `<button class="btn" data-edit="${esc(r.id)}">แก้ไข</button>` : ''}${lk(r)}</div>`; show();
+  dlg.innerHTML = head(esc(r.no), chip(r.t)) + `<div class="db"><h3>${esc(r.s)}</h3><dl>${L.map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div><div class="df">${officer() ? `<button class="btn" data-edit="${esc(r.id)}">แก้ไข</button>` : ''}${officer() && r.nf ? `<button class="btn" data-nofu="${esc(r.id)}">กลับมารอแนบไฟล์</button>` : ''}${lk(r)}</div>`; show();
 }
 function edit(r) {
   if (!r) return;
@@ -233,7 +245,7 @@ function edit(r) {
   const act = t => !hasAct(t) ? '' : `<div class="tip"><b>วันปฏิบัติ</b><div class="g2"><label>ตั้งแต่${date('e1', r.a1)}</label><label>ถึง${date('e2', r.a2)}</label></div><span class="small">${t === 'คำสั่ง' ? 'ถ้าเป็นคำสั่งไปราชการ ระบบลงเวลาจะเติมวันนี้ให้เอง' : 'ใช้ลงปฏิทินของผู้รับผิดชอบ'}</span></div>`;
   const sr = t => !isSR(t) ? '' : `<div class="g2"><label>จาก<input id="ef1" maxlength="200" value="${esc(r.from)}"></label><label>ถึง<input id="et1" maxlength="200" value="${esc(r.rcv)}"></label></div>`;
   box('แก้ไข ' + esc(r.no), `<label>เรื่อง<input id="es" maxlength="500" value="${esc(r.s)}" required></label><div class="g2"><label>เลขที่<input id="en" value="${esc(r.no)}" required></label><label>ลงวันที่${date('ed', r.d)}</label></div>
-    <label>ไฟล์แนบ (PDF หรือรูป ไม่เกิน 15 MB)<input type="file" id="ex" accept="application/pdf,image/*"></label><p class="small muted" style="margin-top:-8px">${r.file ? 'มีไฟล์อยู่แล้ว เลือกใหม่เพื่อแทนที่' : 'ยังไม่มีไฟล์'}</p>
+    <label>ไฟล์แนบ (PDF หรือรูป ไม่เกิน 15 MB)<input type="file" id="ex" accept="application/pdf,image/*"></label><p class="small muted" style="margin-top:-8px">${r.file ? 'มีไฟล์อยู่แล้ว เลือกใหม่เพื่อแทนที่' : 'ยังไม่มีไฟล์'}</p>${!r.file && v2() ? `<label style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="enf" ${r.nf ? 'checked' : ''}>ฉบับนี้ไม่ต้องมีไฟล์</label>` : ''}
     <div id="es2">${act(r.t)}</div><div class="fl">ผู้รับผิดชอบ (เปิดไฟล์ได้)<div class="pp" id="pp">${w.map(x => `<label><input type="checkbox" value="${esc(x)}" ${r.to.includes(x) ? 'checked' : ''}>${esc(dep(x))}</label>`).join('')}</div></div>
     <label style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="em" ${!r.file && hasAct(r.t) ? 'checked' : ''}>แจ้งผู้รับผิดชอบทางอีเมลครั้งนี้</label>
     <details><summary class="small" style="cursor:pointer;min-height:36px;font-weight:600">ข้อมูลอื่น (ประเภท ผู้ขอ ฝ่าย ผู้สั่งการ จาก–ถึง)</summary><div class="f" style="margin-top:10px"><div class="g2"><label>ประเภท<select id="ety">${opt([...new Set([...B.types.map(t => t.n), r.t])], r.t)}</select></label><label>ฝ่าย<select id="edp">${opt(B.depts, r.dep, B.depts.includes(r.dep) ? '' : 'เลือกฝ่าย')}</select></label></div>
@@ -241,7 +253,7 @@ function edit(r) {
     admin() ? `<button class="btn del" style="margin-right:auto" type="button" data-rm="${esc(r.id)}">ลบ</button>` : '');
   $('#ety').onchange = e => { $('#es2').innerHTML = act(e.target.value); $('#esr').innerHTML = sr(e.target.value); };
   $('#ef').onsubmit = e => { e.preventDefault(); run(async () => {
-    const t = val('ety'), p = { id: r.id, t, s: val('es'), no: val('en'), d: val('ed'), by: val('eb'), dep: val('edp'), cmd: val('ec'), cd: val('ecd'), a1: hasAct(t) ? val('e1') : r.a1, a2: hasAct(t) ? val('e2') : r.a2, from: isSR(t) ? val('ef1') : r.from, rcv: isSR(t) ? val('et1') : r.rcv, to: $$('#pp input:checked').map(c => c.value), notify: $('#em').checked };
+    const t = val('ety'), p = { id: r.id, t, s: val('es'), no: val('en'), d: val('ed'), by: val('eb'), dep: val('edp'), cmd: val('ec'), cd: val('ecd'), a1: hasAct(t) ? val('e1') : r.a1, a2: hasAct(t) ? val('e2') : r.a2, from: isSR(t) ? val('ef1') : r.from, rcv: isSR(t) ? val('et1') : r.rcv, to: $$('#pp input:checked').map(c => c.value), notify: $('#em').checked, nf: $('#enf') ? $('#enf').checked : undefined };
     const f = $('#ex').files[0];
     if (f) { if (f.size > 15 * 1048576) throw new Error('ไฟล์ใหญ่เกิน 15 MB'); p.file = { name: f.name, type: f.type, data: await new Promise((ok, no) => { const x = new FileReader(); x.onload = () => ok(x.result.split(',')[1]); x.onerror = () => no(new Error('อ่านไฟล์ไม่ได้')); x.readAsDataURL(f); }) }; }
     const x = await api('update', p); put(x.doc); if (S.done && S.done.id === x.doc.id) S.done = x.doc; dlg.close(); draw(); toast(['บันทึกแล้ว', x.sent ? 'แจ้งอีเมล ' + x.sent + ' คน' : '', ...x.warn].filter(k => k).join(' · '));
@@ -265,7 +277,7 @@ function meBox() {
 
 /* ---------- วาดหน้า ---------- */
 const keep = () => { if (S.pg === 'ask') ['s', 'd', 'dep', 'from', 'rcv', 'by'].forEach(i => { const e = $('#' + i); if (e) S.form[i] = e.value; }); };
-function go(p) { keep(); S.pg = p; S.done = null; S.n = 40; if (p !== 'find') S.nf = false; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); draw(); scrollTo(0, 0); }
+function go(p, t) { keep(); if (p === 'ask' && !t && !S.form.s) S.form.t = ''; S.pg = p; S.done = null; S.n = 40; if (p !== 'find') S.nf = false; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); draw(); scrollTo(0, 0); }
 function draw() {
   document.body.style.zoom = [1, 1.12, 1.25][S.fs];
   const app = $('#app'), nav = $('#tabs'), b = $('#bnav'), me = $('#me');
@@ -278,10 +290,10 @@ function draw() {
   }
   if (!pages().some(p => p[0] === S.pg)) S.pg = 'home';
   me.textContent = B.me.name + ' · ' + (B.me.role === 'admin' ? (S.mode === 'admin' ? 'แอดมิน' : 'เจ้าหน้าที่สารบรรณ') : B.me.role === 'exec' ? 'ผู้บริหาร' : 'ครู');
-  nav.innerHTML = pages().map(p => `<button data-go="${p[0]}" class="${S.pg === p[0] ? 'on' : ''}">${p[1]}</button>`).join('');
+  nav.innerHTML = pages().map(p => `<button data-go="${p[0]}" class="${S.pg === p[0] ? 'on' : ''}">${p[1]}${p[0] === 'mine' && news().length ? `<b class="new">${news().length}</b>` : ''}</button>`).join('');
   b.style.gridTemplateColumns = `repeat(${pages().length},minmax(0,1fr))`;
-  b.innerHTML = pages().map(p => `<button data-go="${p[0]}" class="${S.pg === p[0] ? 'on' : ''}">${ic(p[0])}<span>${p[1]}</span></button>`).join('');
-  app.innerHTML = V[S.pg]() + `<p class="small muted" style="text-align:center">พัฒนาโดย พระมหากุลธร เพชรสมัย · เว็บ ${VER} · <button class="link" id="rf">รีเฟรช</button></p>`;
+  b.innerHTML = pages().map(p => `<button data-go="${p[0]}" class="${S.pg === p[0] ? 'on' : ''}">${ic(p[0])}<span>${p[1]}</span>${p[0] === 'mine' && news().length ? `<b class="new">${news().length}</b>` : ''}</button>`).join('');
+  app.innerHTML = V[S.pg]() + `<p class="small muted" style="text-align:center">พัฒนาโดย พระมหากุลธร เพชรสมัย · เว็บ ${VER}<br><button class="link" id="rf">รีเฟรช</button></p>`;
   if (S.pg === 'adm' && S.at !== 'work' && !ADM) admLoad();
 }
 
@@ -289,13 +301,18 @@ function draw() {
 async function openFile(btn, id) {
   // เปิดแท็บก่อนรอเซิร์ฟเวอร์ (ไม่งั้นมือถือบล็อกป๊อปอัป) · เปิดแท็บไม่ได้ → เปิดในหน้านี้
   const w = window.open('', '_blank'), t = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> กำลังเปิด';
-  try { const { url } = await api('open', { id }); if (w) { w.opener = null; w.location.href = url; } else location.href = url; } catch (e) { if (w) w.close(); if (!NEEDLOGIN) toast(e.message); }
+  try { const { url } = await api('open', { id }); const r = byId(id); if (r && r.un) { r.un = false; save(); if (!dlg.open) setTimeout(draw, 300); } if (w) { w.opener = null; w.location.href = url; } else location.href = url; } catch (e) { if (w) w.close(); if (!NEEDLOGIN) toast(e.message); }
   if (btn.isConnected) { btn.disabled = false; btn.innerHTML = t; }
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-view]'); if (!t || t.disabled) return; const k = t.dataset;
   if (k.go) go(k.go);
-  else if (k.type) { keep(); S.form.t = k.type; S.done = null; if (S.pg === 'ask') draw(); else go('ask'); }
+  else if (k.type) { keep(); S.form.t = k.type; S.done = null; if (S.pg === 'ask') { draw(); scrollTo(0, 0); } else go('ask', 1); }
+  else if (k.nofl) { t.disabled = true; setNofile([k.nofl], true).catch(x => { t.disabled = false; toast(x.message); }); }
+  else if (k.nofu) { t.disabled = true; setNofile([k.nofu], false).then(() => dlg.close(), x => { t.disabled = false; toast(x.message); }); }
+  else if (t.id === 'nfa') { if (ask2(t, 'กดอีกครั้งเพื่อยืนยัน')) { t.disabled = true; setNofile(found().map(r => r.id), true).catch(x => { t.disabled = false; toast(x.message); }); } }
+  else if (t.id === 'ra') markRead(news());
+  else if (t.id === 'chg') { keep(); S.form.t = ''; draw(); }
   else if (k.find) { S.ft = k.find; S.fd = S.q = ''; go('find'); }
   else if ('nofile' in k) { S.nf = true; S.ft = S.fd = S.q = ''; go('find'); }
   else if (k.open) openFile(t, k.open);
@@ -315,7 +332,7 @@ document.addEventListener('click', e => {
   else if (t.id === 're' || t.id === 'rf') { ADM = null; load(); }
   else if (t.id === 'mr') { S.n += 60; draw(); }
   else if (t.id === 'nfx') { S.nf = false; draw(); }
-  else if (t.id === 'again') { S.done = null; draw(); }
+  else if (t.id === 'again') { S.done = null; S.form.t = ''; draw(); }
   else if (t.id === 'bk') { const h = t.innerHTML; t.disabled = true; t.innerHTML = '<span class="spin"></span> กำลังสำรอง'; api('backup').then(r => toast('สำรองแล้ว: ' + r.name), x => toast(x.message)).finally(() => { if (t.isConnected) { t.disabled = false; t.innerHTML = h; } }); }
   else if (t.id === 'cp') (navigator.clipboard ? navigator.clipboard.writeText(S.done.no) : Promise.reject()).then(() => toast('คัดลอกแล้ว'), () => toast('คัดลอกไม่ได้ กดค้างที่เลขเพื่อคัดลอก'));
 });
