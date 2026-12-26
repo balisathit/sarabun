@@ -6,8 +6,9 @@
 <title>ระบบสารบรรณ — โรงเรียนบาลีสาธิตศึกษา มจร วข.เชียงใหม่</title>
 <meta name="theme-color" content="#00796b">
 <meta name="robots" content="noindex">
-<link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <style>
 @font-face{font-family:Mitr;font-weight:500;font-display:swap;src:url(fonts/mitr-thai-500-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:Mitr;font-weight:500;font-display:swap;src:url(fonts/mitr-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
@@ -95,7 +96,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 <dialog id="dlg"></dialog><div id="upd" hidden><span class="spin"></span> กำลังอัปเดต</div><div id="toast" role="status" hidden></div>
 <script>{
 const API = 'https://script.google.com/macros/s/AKfycby3yyIVyQxAxgoCT7fEcNhlTK9M8CcIko9XzEIEUPEEfK5yazLv5vvNQa4wphAgAIZ7rA/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบสารบรรณ"
-const NFC = '/nfc-attendance/', VER = '2569-12-27a';
+const NFC = '/nfc-attendance/', VER = '2569-12-27b';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
