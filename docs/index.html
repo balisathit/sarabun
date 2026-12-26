@@ -90,7 +90,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 <dialog id="dlg"></dialog><div id="upd" hidden><span class="spin"></span> กำลังอัปเดต</div><div id="toast" role="status" hidden></div>
 <script>{
 const API = 'https://script.google.com/macros/s/AKfycby3yyIVyQxAxgoCT7fEcNhlTK9M8CcIko9XzEIEUPEEfK5yazLv5vvNQa4wphAgAIZ7rA/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบสารบรรณ"
-const NFC = '/nfc-attendance/', VER = '2569-12-26a';
+const NFC = '/nfc-attendance/', VER = '2569-12-26b';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -141,7 +141,7 @@ async function load() {
 const typing = () => dlg.open || (S.pg === 'ask' && !S.done && !!$('#s') && !!$('#s').value) || (document.activeElement && document.activeElement.id === 'q');
 const put = d => { const i = B.docs.findIndex(x => x.id === d.id); if (i < 0) B.docs.unshift(d); else B.docs[i] = d; save(); };
 let tt; const toast = t => { const e = $('#toast'); e.textContent = t; if (dlg.open) dlg.append(e); else document.body.append(e); e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, 3500); };
-const goLogin = () => { location.href = NFC + '?next=sarabun'; };
+const goLogin = () => { location.href = NFC + '?next=sarabun&p=' + S.pg; };
 
 /* ---------- ชิ้นส่วนหน้าจอ ---------- */
 const PG = [['home', 'หน้าหลัก'], ['ask', 'ขอเลข'], ['find', 'ค้นเอกสาร'], ['mine', 'ถึงฉัน'], ['sum', 'สรุป', officer], ['adm', 'จัดการ', admin]];
@@ -336,7 +336,7 @@ document.addEventListener('input', e => {
   if (t.id === 'yr') { S.yr = t.value; draw(); }
 });
 document.addEventListener('click', e => { if (e.target.type === 'date') try { e.target.showPicker(); } catch (x) {} });
-const fromHash = () => { const h = location.hash.slice(1); if (PG.some(p => p[0] === h)) S.pg = h; };
+const fromHash = () => { const h = location.hash.slice(1), T = { order: 'คำสั่ง', news: 'ประกาศ' }[h]; if (T) { S.pg = 'find'; S.ft = T; S.fd = S.q = ''; S.nf = false; } else if (PG.some(p => p[0] === h)) S.pg = h; };
 addEventListener('hashchange', () => { keep(); fromHash(); if (B) draw(); });
 let seen = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - seen > 120000 && !typing()) { seen = Date.now(); load(); } });
 fromHash(); load();
