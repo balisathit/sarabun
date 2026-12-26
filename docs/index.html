@@ -69,7 +69,7 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.1;stro
 input,select{font-size:16px;font-weight:400;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;min-height:46px;width:100%}
 input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--p);flex:none}
 .dw{position:relative}.dw input{position:absolute;inset:0;opacity:0;cursor:pointer}.dw input:focus-visible+span{outline:3px solid var(--gold)}.dw>span{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;min-height:46px;font-weight:400;font-size:16px;background:#fff}
-.flt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:14px}@media(max-width:700px){.flt{grid-template-columns:1fr 1fr}.flt :first-child{grid-column:1/-1}}
+.flt{display:grid;grid-template-columns:minmax(0,2fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-bottom:14px}@media(max-width:700px){.flt{grid-template-columns:1fr 1fr;grid-auto-flow:row}.flt :first-child{grid-column:1/-1}}
 .big{background:var(--pt);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:center}.big b{display:block;font:500 clamp(26px,8vw,38px)/1.3 Mitr;color:var(--pd);overflow-wrap:anywhere}
 .empty{text-align:center;color:var(--mute);padding:26px 10px}
 .bars{display:flex;align-items:flex-end;gap:6px;height:220px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12.5px;font-weight:600}.bars i{display:block;width:100%;max-width:44px;border:2px solid var(--ink);border-radius:9px 9px 0 0;background:var(--p)}.bars small{border-top:2px solid var(--ink);width:calc(100% + 6px);text-align:center;font-size:12px;color:var(--mute);padding-top:3px;white-space:nowrap}
@@ -81,6 +81,10 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 .tip{background:var(--pt);border-radius:14px;padding:12px;display:grid;gap:10px}
 #toast{position:fixed;left:50%;bottom:110px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;font-weight:600;z-index:60;max-width:90vw;width:max-content}
 .set>.cl{min-width:60px}.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1.5px dashed var(--line)}.set .btn,.set .chip,.set>b{flex:none}.set>b{align-self:flex-start}.set:first-of-type{border-top:0}
+.x .no,.x .s{text-decoration:line-through;color:var(--mute)}.x .s>div,.x .new,.x .yt{text-decoration:none;display:inline-block}.x .s>.cl{display:-webkit-box;text-decoration:line-through}.new.off{background:var(--mute)}.yt{font:600 12px/1.6 Plex,sans-serif;border:1.5px solid var(--mute);color:var(--mute);border-radius:99px;padding:0 7px;white-space:nowrap;display:inline-block}
+::file-selector-button{font:600 14px Plex,sans-serif;border:2px solid var(--ink);border-radius:10px;background:var(--pt);padding:3px 12px;margin-right:10px}.f label.ck{display:flex;align-items:center;gap:9px}summary{cursor:pointer;min-height:40px;font-weight:600;font-size:14.5px;padding-top:8px}details>.f{margin-top:8px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:700px){.g3{grid-template-columns:minmax(0,1fr)}}
+#paper{display:none}
+@media print{@page{size:A4 landscape;margin:12mm 10mm}body{background:#fff;zoom:1!important}body>*:not(#paper){display:none!important}#paper{display:block;font:11px/1.45 Plex,sans-serif;color:#000}#paper h1{font-size:17px;text-align:center}#paper p{text-align:center;margin:3px 0 9px}#paper table{width:100%;border-collapse:collapse;table-layout:fixed}#paper th,#paper td{border:.6px solid #000;padding:3px 5px;vertical-align:top;text-align:left;overflow-wrap:anywhere}#paper th{text-align:center;background:#e6f2ef;print-color-adjust:exact}#paper tr{break-inside:avoid}#paper .x td:not(:last-child){text-decoration:line-through}}
 .spin{display:inline-block;width:1em;height:1em;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-.15em}@keyframes sp{to{transform:rotate(360deg)}}
 .err{background:var(--redt);border:2px solid var(--ink);border-radius:14px;padding:10px 14px;font-weight:600}.btn:disabled{opacity:.55;cursor:progress}.line{background:#06C755;color:#fff}
 #upd{position:fixed;top:10px;right:10px;z-index:50;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:3px 11px;font-size:12.5px}
@@ -91,7 +95,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 <dialog id="dlg"></dialog><div id="upd" hidden><span class="spin"></span> กำลังอัปเดต</div><div id="toast" role="status" hidden></div>
 <script>{
 const API = 'https://script.google.com/macros/s/AKfycby3yyIVyQxAxgoCT7fEcNhlTK9M8CcIko9XzEIEUPEEfK5yazLv5vvNQa4wphAgAIZ7rA/exec';                       // ลิงก์ /exec ของ Apps Script "ระบบสารบรรณ"
-const NFC = '/nfc-attendance/', VER = '2569-12-26d';
+const NFC = '/nfc-attendance/', VER = '2569-12-27a';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -119,7 +123,7 @@ const dep = d => /^ฝ่ายฝ่าย/.test(d) ? d.slice(4) : d;
 
 /* ---------- ข้อมูล / การเรียกเซิร์ฟเวอร์ ---------- */
 let B = null, ADM = null, FAIL = '', NEEDLOGIN = false, BUSY = false;
-const S = { pg: 'home', q: '', ft: '', fd: '', n: 40, yr: '', at: 'work', fs: +LS.get('sb_fs') || 0, mode: LS.get('sb_mode') || 'work', done: null, form: { t: '', s: '', dep: '', d: today(), from: '', rcv: '', by: '', rid: '' } };
+const S = { pg: 'home', q: '', ft: '', fd: '', fy: null, st: '', n: 40, rt: '', r1: '', r2: '', file: null, yr: '', at: 'work', fs: +LS.get('sb_fs') || 0, mode: LS.get('sb_mode') || 'work', done: null, form: { t: '', s: '', dep: '', d: today(), from: '', rcv: '', ref: '', by: '', rid: '', to: [], a1: '', a2: '', notify: false } };
 const sess = () => LS.get('nfc_sess');                                                   // ล็อกอินร่วมกับระบบลงเวลา (โดเมนเดียวกัน)
 const officer = () => !!B && B.me.role !== 'teacher', admin = () => !!B && B.me.role === 'admin' && S.mode === 'admin';
 async function api(action, p) {
@@ -136,7 +140,7 @@ async function load() {
   if (!sess()) { B = null; NEEDLOGIN = true; LS.set('sb_mem', ''); return draw(); }
   if (!B) { try { const m = JSON.parse(LS.get('sb_mem') || 'null'); if (m && m.k === memKey()) { B = m.B; draw(); } } catch (e) {} }
   FAIL = ''; $('#upd').hidden = !B; if (!B) draw();
-  try { const r = await api('boot'); NEEDLOGIN = false; B = r; save(); if (!typing()) draw(); }
+  try { const r = await api('boot', { w: 1 }); NEEDLOGIN = false; B = r; save(); if (!typing()) draw(); }
   catch (e) { if (!NEEDLOGIN) { if (B) toast(e.message); else { FAIL = e.message; draw(); } } }
   $('#upd').hidden = true;
 }
@@ -149,61 +153,86 @@ const goLogin = () => { location.href = NFC + '?next=sarabun&p=' + S.pg; };
 const PG = [['home', 'หน้าหลัก'], ['ask', 'ขอเลข'], ['find', 'ค้นเอกสาร'], ['mine', 'ถึงฉัน'], ['sum', 'สรุป', officer], ['adm', 'จัดการ', admin]];
 const pages = () => PG.filter(p => !p[2] || p[2]());
 const chip = n => `<span class="chip" style="background:${look(n)[1]};color:var(--ink)">${esc(short(n))}</span>`;
-const lk = r => r.file ? r.can ? `<button class="btn sm pri" data-open="${esc(r.id)}">${ic('file')}เปิดไฟล์</button>` : `<span class="small muted" style="display:flex;gap:4px;align-items:center">${ic('lock')}จำกัดสิทธิ์</span>` : `<span class="small muted">${r.nf ? 'ไม่ต้องมีไฟล์' : 'ยังไม่มีไฟล์'}</span>`;
-const badge = r => r.un ? ' <span class="new">ใหม่</span>' : '';
+const own = r => v3() && !officer() && !r.file && !r.nf && !r.x && r.by === B.me.name;             // ผู้ขอแนบไฟล์ของตัวเอง
+const lk = r => own(r) ? `<button class="btn sm pri" data-att="${esc(r.id)}">แนบไฟล์</button>` : r.file ? r.can ? `<button class="btn sm pri" data-open="${esc(r.id)}">${ic('file')}เปิดไฟล์</button>` : `<span class="small muted" style="display:flex;gap:4px;align-items:center">${ic('lock')}จำกัดสิทธิ์</span>` : `<span class="small muted">${r.nf ? 'ไม่ต้องมีไฟล์' : 'ยังไม่มีไฟล์'}</span>`;
+const yrTag = r => r.rd.slice(0, 4) !== today().slice(0, 4) && !ar(r.no).includes(String(+r.rd.slice(0, 4) + 543)) ? ` <span class="yt">ปี ${+r.rd.slice(0, 4) + 543}</span>` : '';   // เลขปีเก่าที่ไม่มีปีในเลข
+const badge = r => (r.un ? ' <span class="new">ใหม่</span>' : '') + yrTag(r) + (r.x ? ' <span class="new off">ยกเลิก</span>' : '');
+const v3 = () => B.v >= 3;                                                              // แนบเอง/ยกเลิก/ใครอ่านแล้ว/ที่ต้นทาง
 const v2 = () => B.v >= 2;                                                              // เซิร์ฟเวอร์รุ่นที่รู้จัก อ่านแล้ว/ไม่ต้องมีไฟล์
-const row = r => `<div class="d"><span class="no">${esc(r.no)}${badge(r)}</span><span class="dt">${td(r.d)}</span><div class="s">${esc(r.s)}<div class="small muted" style="font-weight:400">${chip(r.t)} ${esc(r.by)}${r.a1 ? ' · วันปฏิบัติ ' + span(r) : ''}</div></div>
-  <div class="a">${lk(r)}${S.nf && S.pg === 'find' && !r.file ? `<button class="btn sm" data-nofl="${esc(r.id)}">ไม่ต้องมีไฟล์</button>` : ''}<button class="btn sm" data-view="${esc(r.id)}">ดู</button>${officer() ? `<button class="btn sm" data-edit="${esc(r.id)}">แก้ไข</button>` : ''}</div></div>`;
-const mini = r => `<div class="d c" data-view="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer"><span class="no">${esc(r.no)}${badge(r)}</span><span>${chip(r.t)}</span><div class="s"><div class="cl">${esc(r.s)}</div><div class="small muted" style="font-weight:400">${td(r.d)}${r.a1 ? ' · วันปฏิบัติ ' + span(r) : ''}</div></div></div>`;
-const wait = L => L.map(r => `<div class="set"><span class="cl"><b class="mitr">${esc(r.no)}</b> ${esc(r.s)}</span><span class="wa"><button class="btn sm" data-edit="${esc(r.id)}">แนบไฟล์</button>${v2() ? `<button class="link" data-nofl="${esc(r.id)}">ไม่ต้องมีไฟล์</button>` : ''}</span></div>`).join('');
+const row = r => `<div class="d${r.x ? ' x' : ''}"><span class="no">${esc(r.no)}${badge(r)}</span><span class="dt">${td(r.d)}</span><div class="s">${esc(r.s)}<div class="small muted" style="font-weight:400">${chip(r.t)} ${esc(r.by)}${r.a1 ? ' · วันปฏิบัติ ' + span(r) : ''}</div></div>
+  <div class="a">${lk(r)}${S.st === 'nf' && S.pg === 'find' && !r.file ? `<button class="btn sm" data-nofl="${esc(r.id)}">ไม่ต้องมีไฟล์</button>` : ''}<button class="btn sm" data-view="${esc(r.id)}">ดู</button>${officer() && !r.x ? `<button class="btn sm" data-edit="${esc(r.id)}">แก้ไข</button>` : ''}</div></div>`;
+const mini = r => `<div class="d c${r.x ? ' x' : ''}" data-view="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer"><span class="no">${esc(r.no)}${badge(r)}</span><span>${chip(r.t)}</span><div class="s"><div class="cl">${esc(r.s)}</div><div class="small muted" style="font-weight:400">${td(r.d)}${r.a1 ? ' · วันปฏิบัติ ' + span(r) : ''}</div></div></div>`;
+const wait = L => L.map(r => `<div class="set"><span class="cl"><b class="mitr">${esc(r.no)}</b> ${esc(r.s)}</span><span class="wa"><button class="btn sm" data-${officer() ? 'edit' : 'att'}="${esc(r.id)}">แนบไฟล์</button>${v2() && officer() ? `<button class="link" data-nofl="${esc(r.id)}">ไม่ต้องมีไฟล์</button>` : ''}</span></div>`).join('');
 const types = on => `<div class="types">${B.types.map(t => `<button data-type="${esc(t.n)}" class="${on === t.n ? 'on' : ''}" ${on ? `aria-pressed="${on === t.n}"` : ''}><b style="background:${look(t.n)[1]}">${ic(look(t.n)[0])}</b>${esc(short(t.n))}</button>`).join('')}</div>`;
 const date = (id, v) => `<span class="dw"><input type="date" id="${id}" value="${esc(v || '')}"><span><span>${td(v)}</span>${ic('cal')}</span></span>`;
 const opt = (a, v, h) => (h ? `<option value="">${h}</option>` : '') + a.map(x => `<option value="${esc(x)}" ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
 const more = (L, n) => L.length > n ? `<button class="btn" id="mr" style="width:100%;margin-top:10px">แสดงเพิ่ม (เหลือ ${L.length - n})</button>` : '';
-const noFile = () => B.docs.filter(r => !r.file && !r.nf);
+const isNF = r => !r.file && !r.nf && !r.x, isNR = r => !r.x && hasAct(r.t) && !r.to.length;       // รอแนบไฟล์ · ยังไม่ระบุผู้รับผิดชอบ
+const ago = n => new Date(Date.now() + 7 * 36e5 - n * 864e5).toISOString().slice(0, 10);
+const years = () => [...new Set(B.docs.map(r => r.rd.slice(0, 4)))].filter(x => x).sort().reverse();
+const yearNow = () => S.fy ?? (years().includes(today().slice(0, 4)) ? today().slice(0, 4) : years()[0] || '');
+// ชื่อหน่วยงาน: "สนง." = "สำนักงาน", เลขไทย = อารบิก, ไม่สนช่องว่าง/จุด → นับเป็นหน่วยงานเดียวกัน
+const full = t => ar(t).toLowerCase().replace(/สนง\.?\s*|สำนักงาน\s*/g, 'สำนักงาน').replace(/ผอ\.?\s*/g, 'ผู้อำนวยการ').replace(/รร\./g, 'โรงเรียน');
+function names(t, k) {
+  const m = {}, add = v => { v = v.trim(); if (v.length < 3) return; const q = full(v).replace(/[\s.]/g, ''), o = m[q] = m[q] || { n: 0, v: {} }; o.n++; o.v[v] = (o.v[v] || 0) + 1; };
+  B.docs.forEach(r => { if (r.t === t) add(r[k] || ''); if (k === 'rcv' && t === 'หนังสือส่ง' && r.t === 'หนังสือรับ') add(r.from || ''); });
+  return Object.values(m).sort((a, b) => b.n - a.n).slice(0, 200).map(o => Object.entries(o.v).sort((a, b) => /สนง|ผอ\./.test(a[0]) - /สนง|ผอ\./.test(b[0]) || b[1] - a[1])[0][0]);
+}
+const list = (id, t, k) => `<datalist id="${id}">${names(t, k).map(x => `<option value="${esc(x)}">`).join('')}</datalist>`;
+const srBox = (t, a, b, v) => !isSR(t) ? '' : `<div class="g2"><label>จาก<input id="${a}" list="${a}l" autocomplete="off" maxlength="200" value="${esc(v.from)}"></label><label>ถึง<input id="${b}" list="${b}l" autocomplete="off" maxlength="200" value="${esc(v.rcv)}"></label></div>${list(a + 'l', t, 'from')}${list(b + 'l', t, 'rcv')}`;
+const actBox = (t, a, b, v) => !hasAct(t) ? '' : `<div class="tip"><b>วันปฏิบัติ (ถ้ามี)</b><div class="g2"><label>ตั้งแต่${date(a, v.a1)}</label><label>ถึง${date(b, v.a2)}</label></div><span class="small">${t === 'คำสั่ง' ? 'ถ้าเป็นคำสั่งไปราชการ ระบบลงเวลาจะเติมวันนี้ให้เอง' : 'ใช้ลงปฏิทินของผู้รับผิดชอบ'}</span></div>`;
+const pickBox = to => { const w = ['ทั้งหมด', ...B.depts.map(d => 'ฝ่าย' + d), ...B.people]; to.forEach(x => { if (!w.includes(x)) w.push(x); }); return `<div class="fl">ผู้รับผิดชอบ (เปิดไฟล์ได้)<div class="pp" id="pp">${w.map(x => `<label><input type="checkbox" value="${esc(x)}" ${to.includes(x) ? 'checked' : ''}>${esc(dep(x))}</label>`).join('')}</div></div>`; };
+const chk = (id, on, t) => `<label class="ck"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}>${t}</label>`;
+const ACC = 'application/pdf,image/*', fileOf = f => { if (f.size > 15 * 1048576) throw new Error('ไฟล์ใหญ่เกิน 15 MB'); return new Promise((ok, no) => { const x = new FileReader(); x.onload = () => ok({ name: f.name, type: f.type, data: x.result.split(',')[1] }); x.onerror = () => no(new Error('อ่านไฟล์ไม่ได้')); x.readAsDataURL(f); }); };
+const noFile = () => B.docs.filter(r => isNF(r) && (officer() || own(r)));
 const soon = r => (r.a2 || r.a1) >= today(), news = () => B.docs.filter(r => r.un);
 
-function found() {
-  const q = ar(S.q).toLowerCase().trim();
-  return B.docs.filter(r => (!S.ft || r.t === S.ft) && (!S.fd || r.dep === S.fd) && (!S.nf || (!r.file && !r.nf)) && (!q || ar(r.no + ' ' + r.s + ' ' + r.by + ' ' + r.from + ' ' + r.rcv).toLowerCase().includes(q)));
+function found(allY) {
+  const q = full(S.q).split(/\s+/).filter(x => x), y = allY ? '' : yearNow(), st = { nf: isNF, nr: isNR, x: r => r.x }[S.st];
+  return B.docs.filter(r => (!y || r.rd.slice(0, 4) === y) && (!S.ft || r.t === S.ft) && (!S.fd || r.dep === S.fd) && (!st || st(r)) && (!q.length || (h => q.every(w => h.includes(w)))(full([r.no, r.s, r.by, r.from, r.rcv, r.ref || ''].join(' ')))));
 }
+const refBox = (t, id, v) => v3() && t === 'หนังสือรับ' ? `<label>ที่ (เลขที่หนังสือต้นทาง)<input id="${id}" maxlength="80" autocomplete="off" placeholder="เช่น ชม ๐๐๓๔/๑๒๓" value="${esc(v || '')}"></label>` : '';
 const V = {
   home() {
-    const mine = B.docs.filter(r => r.mine), nf = noFile(), y = today().slice(0, 4), nfy = nf.filter(r => r.rd.slice(0, 4) === y), un = news();
-    const top = v2() ? [...un, ...mine.filter(r => !r.un && r.a1 && soon(r)).sort((a, b) => a.a1.localeCompare(b.a1))] : mine.slice(0, 4);
+    const mine = B.docs.filter(r => r.mine), nfy = v3() || officer() ? noFile() : [], nr = officer() ? B.docs.filter(r => isNR(r) && r.rd >= ago(30)) : [], un = news();
+    const top = v2() ? [...un, ...mine.filter(r => !r.un && !r.x && r.a1 && soon(r)).sort((a, b) => a.a1.localeCompare(b.a1))] : mine.slice(0, 4);
     return `${B.me.matched ? '' : '<div class="err" style="margin-bottom:14px">ชื่อของท่านยังไม่ตรงกับรายชื่อในระบบสารบรรณ จึงยังไม่เห็นหนังสือถึงท่าน กรุณาแจ้งเจ้าหน้าที่สารบรรณ</div>'}<section class="card"><h2 style="margin-bottom:10px">ขอเลขหนังสือ</h2>${types()}</section>
-    <div class="two"><div>${officer() && nfy.length ? `<section class="card" style="background:var(--goldt)"><h2>รอแนบไฟล์ ${nfy.length} ฉบับ</h2>${wait(nfy.slice(0, 3))}${nfy.length > 3 ? '<button class="link" data-nofile>ดูทั้งหมด</button>' : ''}</section>` : ''}
+    <div class="two"><div>${nfy.length ? `<section class="card" style="background:var(--goldt)"><h2>รอแนบไฟล์ ${nfy.length} ฉบับ</h2>${wait(nfy.slice(0, 3))}${nfy.length > 3 ? '<button class="link" data-st="nf">ดูทั้งหมด</button>' : ''}</section>` : ''}
+    ${nr.length ? `<section class="card"><h2>ยังไม่ระบุผู้รับผิดชอบ ${nr.length} ฉบับ</h2><p class="small muted">ช่วง 30 วันนี้ · ถ้าไม่ระบุ จะไม่มีใครเห็นใน "ถึงฉัน"</p>${nr.slice(0, 3).map(r => `<div class="set"><span class="cl"><b class="mitr">${esc(r.no)}</b> ${esc(r.s)}</span><button class="btn sm" data-edit="${esc(r.id)}">ระบุ</button></div>`).join('')}<button class="link" data-st="nr">ดูทั้งหมด</button></section>` : ''}
     <section class="card"><div class="ch"><h2>ถึงฉัน${un.length ? ` <span class="new">ใหม่ ${un.length}</span>` : ''}</h2>${mine.length ? `<button class="link" data-go="mine">ดูทั้งหมด ${mine.length}</button>` : ''}</div>${top.slice(0, 5).map(mini).join('') || `<p class="empty">${mine.length ? 'ไม่มีเรื่องใหม่ และไม่มีกำหนดที่ใกล้ถึง' : 'ยังไม่มีหนังสือถึงท่าน'}</p>`}</section></div>
-    <div><section class="card"><div class="ch"><h2>คำสั่งล่าสุด</h2><button class="link" data-find="คำสั่ง">ดูทั้งหมด</button></div>${B.docs.filter(r => r.t === 'คำสั่ง').slice(0, 3).map(r => `<div class="set" data-view="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer;justify-content:flex-start"><b class="mitr" style="color:var(--pd);white-space:nowrap">${esc(r.no)}</b><span class="cl">${esc(r.s)}</span></div>`).join('') || '<p class="empty">ยังไม่มีคำสั่ง</p>'}</section></div></div>`;
+    <div><section class="card"><div class="ch"><h2>คำสั่งล่าสุด</h2><button class="link" data-find="คำสั่ง">ดูทั้งหมด</button></div>${B.docs.filter(r => r.t === 'คำสั่ง' && !r.x).slice(0, 3).map(r => `<div class="set" data-view="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer;justify-content:flex-start"><b class="mitr" style="color:var(--pd);white-space:nowrap">${esc(r.no)}</b><span class="cl">${esc(r.s)}</span></div>`).join('') || '<p class="empty">ยังไม่มีคำสั่ง</p>'}</section></div></div>`;
   },
   ask() {
     const f = S.form, r = S.done;
-    if (r) return `<section class="card" style="max-width:640px;margin-inline:auto"><h2 style="margin-bottom:12px">ออกเลขเรียบร้อย</h2><div class="big"><span>${esc(r.t)} เลขที่</span><b>${esc(r.no)}</b></div><dl><dt>เรื่อง</dt><dd>${esc(r.s)}</dd><dt>ผู้ขอ</dt><dd>${esc(r.by)}</dd><dt>ลงวันที่</dt><dd>${td(r.d)}</dd></dl>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="cp">คัดลอกเลข</button>${officer() ? `<button class="btn" data-edit="${esc(r.id)}">แนบไฟล์ / ผู้รับผิดชอบ</button>` : ''}<button class="btn" id="again">ขอเลขอีก</button></div></section>`;
+    if (r) return `<section class="card" style="max-width:640px;margin-inline:auto"><h2 style="margin-bottom:12px">ออกเลขเรียบร้อย</h2><div class="big"><span>${esc(r.t)} เลขที่</span><b>${esc(r.no)}</b></div><dl><dt>เรื่อง</dt><dd>${esc(r.s)}</dd><dt>ผู้ขอ</dt><dd>${esc(r.by)}</dd><dt>ลงวันที่</dt><dd>${td(r.d)}</dd>${v3() ? `<dt>ไฟล์</dt><dd>${r.file ? 'แนบแล้ว' : 'ยังไม่มี กลับมาแนบทีหลังได้'}</dd>` : ''}${r.to.length ? `<dt>ผู้รับผิดชอบ</dt><dd>${esc(r.to.map(dep).join(', '))}</dd>` : ''}</dl>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="cp">คัดลอกเลข</button>${officer() ? `<button class="btn" data-edit="${esc(r.id)}">${r.file ? 'แก้ไข' : 'แนบไฟล์ / ผู้รับผิดชอบ'}</button>` : own(r) ? `<button class="btn" data-att="${esc(r.id)}">แนบไฟล์</button>` : ''}<button class="btn" id="again">ขอเลขอีก</button></div></section>`;
     if (!B.types.some(t => t.n === f.t)) return `<section class="card"><h2>เลือกประเภทที่จะขอเลข</h2><p class="small muted" style="margin:4px 0 12px">เลขที่ออกเป็นเลขจริง เลือกให้ตรงก่อนกรอก</p>${types()}</section>`;
     const D0 = f.dep || B.me.dep, last = B.docs.filter(x => x.t === f.t).slice(0, 4);
     return `<div class="two"><form class="card f" id="fm"><div class="ch" style="margin:0"><h2 style="display:flex;gap:10px;align-items:center"><span style="width:40px;height:40px;flex:none;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:${look(f.t)[1]}">${ic(look(f.t)[0])}</span>ขอเลข${esc(f.t)}</h2><button class="btn sm" type="button" id="chg">เปลี่ยน</button></div>
       ${officer() ? `<label>ผู้ขอ<select id="by">${opt([B.me.name, ...B.people.filter(x => x !== B.me.name)], f.by || B.me.name)}</select></label>` : `<p class="small muted">ผู้ขอ: <b>${esc(B.me.name)}</b> (ใส่ให้จากบัญชี LINE)</p>`}
-      <label>เรื่อง<input id="s" value="${esc(f.s)}" maxlength="500" placeholder="ชื่อเรื่องตามหนังสือ" required></label><div class="g2"><label>ลงวันที่${date('d', f.d)}</label><label>ฝ่าย<select id="dep" required>${opt(B.depts, D0, 'เลือกฝ่าย')}</select></label></div>
-      ${isSR(f.t) ? `<div class="g2"><label>จาก<input id="from" maxlength="200" value="${esc(f.from)}"></label><label>ถึง<input id="rcv" maxlength="200" value="${esc(f.rcv)}"></label></div>` : ''}
+      <label>เรื่อง<input id="s" value="${esc(f.s)}" maxlength="500" placeholder="ชื่อเรื่องตามหนังสือ" required></label><div class="g2"><label>${f.t === 'หนังสือรับ' ? 'ลงวันที่ (ตามหนังสือที่ได้รับ)' : 'ลงวันที่'}${date('d', f.d)}</label><label>ฝ่าย<select id="dep" required>${opt(B.depts, D0, 'เลือกฝ่าย')}</select></label></div>
+      ${refBox(f.t, 'ref', f.ref)}${srBox(f.t, 'from', 'rcv', f)}
+      ${v3() ? `<label>ไฟล์แนบ (ถ้ามีแล้ว · PDF หรือรูป ไม่เกิน 15 MB)<input type="file" id="fx" accept="${ACC}"><span class="small muted" id="fxn" style="font-weight:400">${S.file ? 'เลือกแล้ว: ' + esc(S.file.name) : f.t === 'หนังสือรับ' ? '' : 'ยังไม่มีก็ออกเลขก่อนได้ แล้วกลับมาแนบฉบับที่ลงนาม'}</span></label>` : ''}
+      ${v3() && officer() ? `<details id="fr" ${hasAct(f.t) || f.to.length ? 'open' : ''}><summary>ผู้รับผิดชอบ${hasAct(f.t) ? ' และวันปฏิบัติ' : ''}</summary><div class="f">${pickBox(f.to)}${actBox(f.t, 'a1', 'a2', f)}${chk('fn', f.notify, 'แจ้งผู้รับผิดชอบทางอีเมล')}</div></details>` : ''}
       <div id="fe"></div><button class="btn pri" id="sv">ออกเลข${esc(f.t)}</button></form><section class="card"><h2>เลขล่าสุด</h2>${last.map(mini).join('') || '<p class="empty">ยังไม่มีเลขในประเภทนี้</p>'}</section></div>`;
   },
   find() {
-    const L = found();
-    return `<div class="flt"><input id="q" type="search" aria-label="ค้นหา" placeholder="ค้นเลขที่ เรื่อง หรือผู้ขอ" value="${esc(S.q)}"><select id="ft" aria-label="ประเภท">${opt(B.types.map(t => t.n), S.ft, 'ทุกประเภท')}</select><select id="fd" aria-label="ฝ่าย">${opt(B.depts, S.fd, 'ทุกฝ่าย')}</select></div>
-      <section class="card"><div class="ch"><h2>พบ ${L.length.toLocaleString()} ฉบับ</h2>${S.nf ? '<button class="link" id="nfx">เฉพาะที่รอแนบไฟล์ · ล้าง</button>' : ''}</div>${S.nf && v2() && L.length > 1 ? `<p class="small muted">เลือกประเภทหรือค้นหาให้เหลือเฉพาะที่ไม่ต้องมีไฟล์ แล้วตัดออกทีเดียวได้</p><button class="btn sm" id="nfa" style="margin:6px 0 4px">ไม่ต้องมีไฟล์ทั้ง ${L.length} ฉบับนี้</button>` : ''}${L.slice(0, S.n).map(row).join('') || '<p class="empty">ไม่พบเอกสาร ลองใช้คำสั้นลง</p>'}${more(L, S.n)}</section>`;
+    const L = found(), y = yearNow(), other = y ? found(true).length - L.length : 0, sts = [['', 'ทุกสถานะ'], ...(officer() ? [['nf', 'รอแนบไฟล์'], ['nr', 'ยังไม่ระบุผู้รับผิดชอบ']] : []), ['x', 'ยกเลิกแล้ว']], c = B.docs.some(r => r.x);
+    return `<div class="flt"><input id="q" type="search" aria-label="ค้นหา" placeholder="ค้นเลขที่ เรื่อง หน่วยงาน หรือผู้ขอ" value="${esc(S.q)}"><select id="fy" aria-label="ปี"><option value="">ทุกปี</option>${years().map(x => `<option value="${x}" ${x === y ? 'selected' : ''}>ปี ${+x + 543}</option>`).join('')}</select><select id="ft" aria-label="ประเภท">${opt(B.types.map(t => t.n), S.ft, 'ทุกประเภท')}</select><select id="fd" aria-label="ฝ่าย">${opt(B.depts, S.fd, 'ทุกฝ่าย')}</select>${officer() || c ? `<select id="fst" aria-label="สถานะ">${sts.map(x => `<option value="${x[0]}" ${x[0] === S.st ? 'selected' : ''}>${x[1]}</option>`).join('')}</select>` : ''}</div>
+      <section class="card"><div class="ch"><h2>พบ ${L.length.toLocaleString()} ฉบับ</h2>${other ? `<button class="link" id="ally">ปีอื่นอีก ${other}</button>` : ''}</div>${S.st === 'nf' && v2() && officer() && L.length > 1 ? `<p class="small muted">เลือกประเภทหรือค้นหาให้เหลือเฉพาะที่ไม่ต้องมีไฟล์ แล้วตัดออกทีเดียวได้</p><button class="btn sm" id="nfa" style="margin:6px 0 4px">ไม่ต้องมีไฟล์ทั้ง ${L.length} ฉบับนี้</button>` : ''}${L.slice(0, S.n).map(row).join('') || '<p class="empty">ไม่พบเอกสาร ลองใช้คำสั้นลง</p>'}${more(L, S.n)}</section>`;
   },
   mine() {
-    const all = B.docs.filter(r => r.mine), un = all.filter(r => r.un), L = all.filter(r => !r.un), up = L.filter(r => r.a1 && soon(r)).sort((a, b) => a.a1.localeCompare(b.a1)), o = L.filter(r => !up.includes(r));
+    const all = B.docs.filter(r => r.mine), un = all.filter(r => r.un), L = all.filter(r => !r.un), up = L.filter(r => r.a1 && !r.x && soon(r)).sort((a, b) => a.a1.localeCompare(b.a1)), o = L.filter(r => !up.includes(r));
     return `${un.length ? `<section class="card"><div class="ch"><h2>ยังไม่ได้อ่าน <span class="new">${un.length}</span></h2><button class="link" id="ra">อ่านแล้วทั้งหมด</button></div>${un.map(row).join('')}</section>` : ''}${up.length ? `<section class="card"><h2>มีกำหนดปฏิบัติ</h2>${up.map(row).join('')}</section>` : ''}<section class="card"><h2>หนังสือถึงฉัน</h2><p class="small muted">รวมที่ระบุชื่อท่าน ฝ่ายของท่าน และที่ส่งถึงทุกคน</p>${o.slice(0, S.n).map(row).join('') || '<p class="empty">ยังไม่มีหนังสือ</p>'}${more(o, S.n)}</section>`;
   },
   sum() {
     const ys = [...new Set([today().slice(0, 4), ...B.docs.map(r => r.rd.slice(0, 4))])].filter(x => x).sort().reverse(), y = S.yr || ys[0], L = B.docs.filter(r => r.rd.slice(0, 4) === y);
     const m = M.map((_, i) => L.filter(r => +r.d.slice(5, 7) === i + 1).length), mx = Math.max(1, ...m), c = B.types.map(t => L.filter(r => r.t === t.n).length), cx = Math.max(1, ...c), cur = today().slice(0, 7);
     return `<div class="flt" style="grid-template-columns:minmax(0,220px)"><select id="yr" aria-label="ปี">${ys.map(x => `<option value="${x}" ${x === y ? 'selected' : ''}>ปี พ.ศ. ${+x + 543}</option>`).join('')}</select></div>
-      <div class="kp">${[['ออกเลขทั้งปี', L.length], ['เดือนนี้', L.filter(r => r.rd.slice(0, 7) === cur).length], ['คำสั่ง', L.filter(r => r.t === 'คำสั่ง').length], ['รอแนบไฟล์', L.filter(r => !r.file && !r.nf).length]].map(k => `<div class="k">${k[0]}<b>${k[1].toLocaleString()}</b></div>`).join('')}</div>
+      <div class="kp">${[['ออกเลขทั้งปี', L.length], ['เดือนนี้', L.filter(r => r.rd.slice(0, 7) === cur).length], ['คำสั่ง', L.filter(r => r.t === 'คำสั่ง').length], ['รอแนบไฟล์', L.filter(isNF).length]].map(k => `<div class="k">${k[0]}<b>${k[1].toLocaleString()}</b></div>`).join('')}</div>
       <div class="two"><section class="card"><h2 style="margin-bottom:12px">จำนวนหนังสือรายเดือน</h2><div class="bars">${m.map((v, i) => `<div>${v || ''}<i style="height:${v / mx * 165}px;${v ? '' : 'border:0'}"></i><small>${M[i].replaceAll('.', '')}</small></div>`).join('')}</div></section>
-      <section class="card"><h2>แยกตามประเภท</h2>${B.types.map((t, i) => `<div class="hb"><span>${esc(t.n)}</span><span style="text-align:right">${c[i]}</span>${c[i] ? `<i style="width:${c[i] / cx * 100}%;background:${look(t.n)[1]}"></i>` : ''}</div>`).join('')}</section></div>`;
+      <section class="card"><h2>แยกตามประเภท</h2>${B.types.map((t, i) => `<div class="hb"><span>${esc(t.n)}</span><span style="text-align:right">${c[i]}</span>${c[i] ? `<i style="width:${c[i] / cx * 100}%;background:${look(t.n)[1]}"></i>` : ''}</div>`).join('')}${L.some(r => r.x) ? `<p class="small muted" style="margin-top:10px">รวมที่ยกเลิกแล้ว ${L.filter(r => r.x).length} ฉบับ</p>` : ''}</section></div>
+      <section class="card f"><h2>พิมพ์ทะเบียน</h2><div class="g3"><label>ประเภท<select id="rt">${opt(B.types.map(t => t.n), S.rt || 'หนังสือรับ')}</select></label><label>ออกเลขตั้งแต่${date('r1', S.r1 || y + '-01-01')}</label><label>ถึง${date('r2', S.r2 || y + '-12-31')}</label></div><p class="small muted" id="rn">${regN(y)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="pr">พิมพ์ / บันทึก PDF</button><button class="btn" id="xl">ดาวน์โหลด Excel</button></div></section>`;
   },
   adm() {
     const seg = `<div class="seg">${[['work', 'ประเภทเอกสาร'], ['ppl', 'รายชื่อครู'], ['log', 'ประวัติ'], ['sys', 'ระบบ']].map(x => `<button data-at="${x[0]}" class="${S.at === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>`;
@@ -211,9 +240,55 @@ const V = {
     if (!ADM) return seg + '<section class="card"><p class="empty"><span class="spin"></span> กำลังโหลด</p></section>';
     if (S.at === 'ppl') return seg + `<section class="card"><div class="ch"><h2>รายชื่อครู ${ADM.teachers.length} คน</h2><button class="btn sm pri" data-tc="">เพิ่มชื่อ</button></div><p class="small muted">การเข้าระบบใช้บัญชีระบบลงเวลา · รายชื่อนี้ใช้เลือกผู้รับผิดชอบและส่งอีเมล</p>${ADM.teachers.map(t => `<div class="set"><span>${esc(t.name)}<br><span class="small muted">${esc(t.dep)} · ${t.email ? esc(t.email) : 'ยังไม่มีอีเมล'}</span></span><button class="btn sm" data-tc="${esc(t.id)}">แก้ไข</button></div>`).join('')}</section>`;
     if (S.at === 'log') return seg + `<div class="two"><section class="card"><h2>ใครทำอะไร</h2>${ADM.acts.map(a => `<div class="lg"><b>${esc(a.what)} ${esc(a.no)}</b><br>${esc(a.detail)}<br><span class="small muted">${esc(a.who)} · ${esc(a.at)}</span></div>`).join('') || '<p class="empty">ยังไม่มีประวัติ</p>'}</section><section class="card"><h2>ใครเปิดไฟล์</h2>${ADM.views.map(a => `<div class="lg"><b>${esc(a.who)}</b><br>${esc(a.what)}<br><span class="small muted">${esc(a.at)}</span></div>`).join('') || '<p class="empty">ยังไม่มีประวัติ</p>'}</section></div>`;
-    return seg + `<section class="card f" style="max-width:640px"><h2>ระบบ</h2><p>${ADM.live ? 'กำลังใช้ทะเบียนจริง' : 'กำลังใช้สำเนาทดสอบ'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="bk">สำรองข้อมูลตอนนี้</button><a class="btn" href="${esc(ADM.sheet)}" target="_blank" rel="noopener">เปิดชีตทะเบียน</a></div><p class="small muted">สำรอง = สร้างสำเนาทั้งชีตไว้ใน Google Drive ของบัญชีสารบรรณ</p></section>`;
+    return seg + `<section class="card f" style="max-width:640px"><h2>ระบบ</h2><p>${ADM.live ? 'กำลังใช้ทะเบียนจริง' : 'กำลังใช้สำเนาทดสอบ'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="bk">สำรองข้อมูลตอนนี้</button><a class="btn" href="${esc(ADM.sheet)}" target="_blank" rel="noopener">เปิดชีตทะเบียน</a></div>${v3() ? `<div class="tip"><b>สำรองอัตโนมัติทุกคืน: ${ADM.auto ? 'เปิดอยู่' : 'ยังไม่ได้เปิด'}</b><span class="small">${ADM.auto ? 'เก็บย้อนหลัง 30 ชุด' : 'เปิดโปรเจกต์สารบรรณใน Apps Script แล้ว Run ฟังก์ชัน setupBackup 1 ครั้ง'}${ADM.last ? ' · สำรองล่าสุด ' + td(ADM.last.slice(0, 10)) + ' ' + ADM.last.slice(11, 16) + ' น.' : ''}</span></div>` : ''}<p class="small muted">สำรอง = สร้างสำเนาทั้งชีตไว้ใน Google Drive ของบัญชีสารบรรณ</p></section>`;
   }
 };
+
+/* ---------- พิมพ์ทะเบียน / Excel ---------- */
+const xt = s => s.replace(/(\d{4}-\d\d-\d\d) (\d\d:\d\d)/, (_, d, t) => td(d) + ' ' + t + ' น.');
+const thn = s => String(s).replace(/\d/g, c => '๐๑๒๓๔๕๖๗๘๙'[c]);
+function reg(y) {
+  const t = S.rt || 'หนังสือรับ', a = S.r1 || y + '-01-01', b = S.r2 || y + '-12-31', L = B.docs.filter(r => r.t === t && r.rd >= a && r.rd <= b).reverse(), dd = s => s ? thn(td(s)) : '';
+  const work = r => r.to.map(dep).join(', ') || r.dep, note = r => r.x ? 'ยกเลิก: ' + xt(r.x) : '';
+  if (t === 'หนังสือรับ') return { t, a, b, L, head: ['เลขทะเบียนรับ', 'วันที่รับ', 'ที่', 'ลงวันที่', 'จาก', 'ถึง', 'เรื่อง', 'การปฏิบัติ', 'หมายเหตุ'], w: [8, 9, 11, 9, 15, 11, 22, 11, 8], rows: L.map(r => [r.no, dd(r.rd), r.ref || '', dd(r.d), r.from, r.rcv, r.s, work(r), note(r)]) };
+  if (isSR(t)) return { t, a, b, L, head: ['ที่', 'ลงวันที่', 'จาก', 'ถึง', 'เรื่อง', 'ผู้ขอ', 'การปฏิบัติ', 'หมายเหตุ'], w: [13, 9, 13, 15, 23, 11, 9, 7], rows: L.map(r => [r.no, dd(r.d), r.from, r.rcv, r.s, r.by, work(r), note(r)]) };
+  return { t, a, b, L, head: ['เลขที่', 'ลงวันที่', 'เรื่อง', 'ผู้ขอ', 'ผู้รับผิดชอบ', 'หมายเหตุ'], w: [10, 11, 36, 15, 18, 10], rows: L.map(r => [r.no, dd(r.d), r.s, r.by, r.to.map(dep).join(', '), note(r)]) };
+}
+const regN = y => { const n = reg(y).L.length; return n ? `มี ${n.toLocaleString()} ฉบับในช่วงนี้` : 'ไม่มีหนังสือในช่วงนี้'; };
+const sumYear = () => S.yr || today().slice(0, 4);
+const regTitle = g => 'ทะเบียน' + g.t, regSpan = g => `ตั้งแต่ ${thn(td(g.a))} ถึง ${thn(td(g.b))} · รวม ${thn(g.L.length)} ฉบับ`;
+function printReg() {
+  const g = reg(sumYear()); if (!g.L.length) return toast('ไม่มีหนังสือในช่วงนี้');
+  let e = $('#paper'); if (!e) { e = document.createElement('div'); e.id = 'paper'; document.body.append(e); }
+  e.innerHTML = `<h1>${esc(regTitle(g))}</h1><p>โรงเรียนบาลีสาธิตศึกษา มจร วิทยาเขตเชียงใหม่<br>${regSpan(g)}</p><table><colgroup>${g.w.map(x => `<col style="width:${x / g.w.reduce((m, n) => m + n) * 100}%">`).join('')}</colgroup><thead><tr>${g.head.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${g.rows.map((c, i) => `<tr class="${g.L[i].x ? 'x' : ''}">${c.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const old = document.title; document.title = regTitle(g) + ' ' + (+g.a.slice(0, 4) + 543);
+  try { window.print(); } catch (x) { toast('เครื่องนี้พิมพ์ไม่ได้ ลองเปิดเว็บใน Chrome หรือ Safari'); }
+  setTimeout(() => { document.title = old; }, 1000);
+}
+// สร้างไฟล์ .xlsx เองในเบราว์เซอร์ (zip แบบไม่บีบอัด)
+function xlsx(g) {
+  const T = new TextEncoder(), X = s => esc(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''), col = i => String.fromCharCode(65 + i), last = col(g.head.length - 1);
+  const cell = (r, i, v, k) => `<c r="${col(i)}${r}" s="${k}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`, H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', N = 'http://schemas.openxmlformats.org/', M1 = N + 'spreadsheetml/2006/main';
+  const sheet = `${H}<worksheet xmlns="${M1}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${g.w.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.round(w * 1.7)}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1">${cell(1, 0, regTitle(g) + ' โรงเรียนบาลีสาธิตศึกษา มจร วิทยาเขตเชียงใหม่', 1)}</row><row r="2">${cell(2, 0, regSpan(g), 0)}</row><row r="4">${g.head.map((h, i) => cell(4, i, h, 2)).join('')}</row>${g.rows.map((c, n) => `<row r="${n + 5}">${c.map((v, i) => cell(n + 5, i, v, 3)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A4:${last}${g.rows.length + 4}"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  const font = (b, z) => `<font>${b ? '<b/>' : ''}<sz val="${z}"/><name val="TH Sarabun New"/></font>`, side = ['left', 'right', 'top', 'bottom'].map(x => `<${x} style="thin"><color auto="1"/></${x}>`).join('');
+  const F = {
+    '[Content_Types].xml': `${H}<Types xmlns="${N}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+    '_rels/.rels': `${H}<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="r1" Type="${N}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    'xl/workbook.xml': `${H}<workbook xmlns="${M1}" xmlns:r="${N}officeDocument/2006/relationships"><sheets><sheet name="${X(regTitle(g).slice(0, 31))}" sheetId="1" r:id="r1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'${X(regTitle(g).slice(0, 31))}'!$4:$4</definedName></definedNames></workbook>`,
+    'xl/_rels/workbook.xml.rels': `${H}<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="r1" Type="${N}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="r2" Type="${N}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+    'xl/styles.xml': `${H}<styleSheet xmlns="${M1}"><fonts count="3">${font(0, 16)}${font(1, 18)}${font(1, 16)}</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD3EBE6"/></patternFill></fill></fills><borders count="2"><border/><border>${side}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="4"><xf fontId="0"/><xf fontId="1" applyFont="1"/><xf fontId="2" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf fontId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    'xl/worksheets/sheet1.xml': sheet
+  };
+  const tab = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }), crc = u => { let c = -1; for (const b of u) c = tab[(c ^ b) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+  const le = (...a) => { const u = []; a.forEach(([v, n]) => { for (let i = 0; i < n; i++) u.push((v >>> (8 * i)) & 255); }); return new Uint8Array(u); }, out = [], dir = []; let at = 0;
+  Object.entries(F).forEach(([n, x]) => { const nm = T.encode(n), d = T.encode(x), m = [[20, 2], [0x800, 2], [0, 2], [0, 2], [0x21, 2], [crc(d), 4], [d.length, 4], [d.length, 4], [nm.length, 2], [0, 2]], h = le([0x04034b50, 4], ...m); out.push(h, nm, d); dir.push(le([0x02014b50, 4], [20, 2], ...m, [0, 2], [0, 2], [0, 2], [0, 4], [at, 4]), nm); at += h.length + nm.length + d.length; });
+  const size = dir.reduce((a, x) => a + x.length, 0), k = dir.length / 2;
+  return new Blob([...out, ...dir, le([0x06054b50, 4], [0, 2], [0, 2], [k, 2], [k, 2], [size, 4], [at, 4], [0, 2])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function saveXlsx() {
+  const g = reg(sumYear()); if (!g.L.length) return toast('ไม่มีหนังสือในช่วงนี้');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(g)); a.download = regTitle(g) + ' ' + g.a + ' ถึง ' + g.b + '.xlsx'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
 
 /* ---------- หน้าต่าง ---------- */
 const dlg = $('#dlg'), show = () => { if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }, byId = i => B.docs.find(r => r.id === i);
@@ -236,26 +311,47 @@ function markRead(L) { L = L.filter(r => r.un); if (!L.length) return; L.forEach
 function view(r) {
   if (!r) return;
   markRead([r]);
-  const L = [['ลงวันที่', td(r.d)], ['ผู้ขอ', r.by], ['ฝ่าย', r.dep], ['จาก', r.from], ['ถึง', r.rcv], ['ผู้สั่งการ', r.cmd], ['วันปฏิบัติ', r.a1 ? span(r) : ''], ['ผู้รับผิดชอบ', r.to.map(dep).join(', ')]].filter(x => x[1]);
-  dlg.innerHTML = head(esc(r.no), chip(r.t)) + `<div class="db"><h3>${esc(r.s)}</h3><dl>${L.map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div><div class="df">${officer() ? `<button class="btn" data-edit="${esc(r.id)}">แก้ไข</button>` : ''}${officer() && r.nf ? `<button class="btn" data-nofu="${esc(r.id)}">กลับมารอแนบไฟล์</button>` : ''}${lk(r)}</div>`; show();
+  const L = [['สถานะ', r.x ? 'ยกเลิก: ' + xt(r.x) : ''], ['ที่ (ต้นทาง)', r.ref], ['ลงวันที่', td(r.d)], [r.t === 'หนังสือรับ' ? 'วันที่รับ' : 'วันที่ออกเลข', td(r.rd)], ['ผู้ขอ', r.by], ['ฝ่าย', r.dep], ['จาก', r.from], ['ถึง', r.rcv], ['ผู้สั่งการ', r.cmd], ['วันปฏิบัติ', r.a1 ? span(r) : ''], ['ผู้รับผิดชอบ', r.to.map(dep).join(', ')]].filter(x => x[1]);
+  dlg.innerHTML = head(esc(r.no), chip(r.t)) + `<div class="db"><h3>${esc(r.s)}</h3><dl>${L.map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl><div id="rd"></div></div><div class="df">${officer() && r.x ? `${admin() ? `<button class="btn del" style="margin-right:auto" data-rm="${esc(r.id)}">ลบถาวร</button>` : ''}<button class="btn" data-uncan="${esc(r.id)}">เรียกคืน</button>` : ''}${v3() && officer() && r.to.length ? `<button class="btn" data-rdr="${esc(r.id)}">ใครเปิดอ่านแล้ว</button>` : ''}${officer() && !r.x ? `<button class="btn" data-edit="${esc(r.id)}">แก้ไข</button>` : ''}${officer() && r.nf ? `<button class="btn" data-nofu="${esc(r.id)}">กลับมารอแนบไฟล์</button>` : ''}${lk(r)}</div>`; show();
+}
+async function readers(id) {
+  $('#rd').innerHTML = '<p class="empty" style="padding:10px"><span class="spin"></span> กำลังโหลด</p>';
+  const x = await api('readers', { id }), e = $('#rd'); if (!e) return;
+  const ok = x.people.filter(p => p.at && p.at >= x.since).sort((a, b) => b.at.localeCompare(a.at)), no = x.people.filter(p => !ok.includes(p)), t = s => td(s.slice(0, 10)) + ' ' + s.slice(11, 16) + ' น.';
+  e.innerHTML = `<div class="tip"><b>เปิดอ่านแล้ว ${ok.length} จาก ${x.people.length} คน</b>${x.since ? '' : '<span class="small">ฉบับนี้มอบหมายก่อนใช้ระบบใหม่ จึงอาจมีคนอ่านแล้วแต่ไม่มีบันทึก</span>'}${ok.map(p => `<div>✓ ${esc(p.name)} <span class="small muted">${t(p.at)}</span></div>`).join('')}${no.length ? `<div class="small"><b>ยังไม่เปิด:</b> ${no.map(p => esc(p.name) + (p.at ? ' (เปิดก่อนแนบไฟล์ล่าสุด)' : '')).join(', ')}</div>` : ''}</div>`;
+}
+function attach(r) {
+  if (!r) return;
+  box('แนบไฟล์ ' + esc(r.no), `<p><b>${esc(r.s)}</b></p><label>ไฟล์ฉบับที่ลงนามแล้ว (PDF หรือรูป ไม่เกิน 15 MB)<input type="file" id="ex" accept="${ACC}" required></label><p class="small muted">แนบแล้วเปลี่ยนเองไม่ได้ ถ้าเลือกผิดให้แจ้งเจ้าหน้าที่สารบรรณ</p>`, '');
+  $('#ef').onsubmit = e => { e.preventDefault(); run(async () => { const x = await api('attach', { id: r.id, file: await fileOf($('#ex').files[0]) }); put(x.doc); if (S.done && S.done.id === x.doc.id) S.done = x.doc; dlg.close(); draw(); toast('แนบไฟล์แล้ว'); }); };
+}
+function cancelBox(r) {
+  if (!r) return;
+  box('ยกเลิก ' + esc(r.no), `<p><b>${esc(r.s)}</b></p><label>เหตุผล<input id="cw" maxlength="200" list="cwl" required></label><datalist id="cwl"><option value="ออกเลขผิดประเภท"><option value="ออกเลขซ้ำ เรื่องเดียวกัน"><option value="ไม่ได้ใช้หนังสือฉบับนี้"></datalist><p class="small muted">เลขนี้จะคงอยู่ในทะเบียนพร้อมเหตุผล และจะไม่ถูกนำไปออกซ้ำ เรียกคืนได้ภายหลัง</p>`, '');
+  $('#sv').textContent = 'ยืนยันยกเลิก';
+  $('#ef').onsubmit = e => { e.preventDefault(); run(() => setCancel(r.id, true, val('cw'))); };
+}
+async function setCancel(id, on, why) { const x = await api('cancel', { id, on, why }); put(x.doc); if (S.done && S.done.id === id) S.done = null; dlg.close(); draw(); toast([on ? 'ยกเลิกแล้ว เลขยังอยู่ในทะเบียน' : 'เรียกคืนแล้ว', ...x.warn].join(' · ')); }
+// หนังสือรับ/คำสั่งที่ไม่เลือกผู้รับผิดชอบ: เตือนครั้งแรก กดอีกครั้ง = ยืนยันว่าไม่ระบุ
+function noResp(form, t, to) {
+  if (!hasAct(t) || to.length || form.dataset.nr) return false;
+  form.dataset.nr = '1'; $('#fe').innerHTML = '<div class="err" style="background:var(--goldt)">ยังไม่ได้เลือกผู้รับผิดชอบ จะไม่มีใครเห็นเรื่องนี้ใน "ถึงฉัน" · ถ้าไม่ต้องระบุ กดปุ่มอีกครั้ง</div>'; const d = $('#fr'); if (d) d.open = true; $('#fe').scrollIntoView({ block: 'nearest' }); return true;
 }
 function edit(r) {
   if (!r) return;
-  const w = ['ทั้งหมด', ...B.depts.map(d => 'ฝ่าย' + d), ...B.people]; r.to.forEach(x => { if (!w.includes(x)) w.push(x); });
-  const act = t => !hasAct(t) ? '' : `<div class="tip"><b>วันปฏิบัติ</b><div class="g2"><label>ตั้งแต่${date('e1', r.a1)}</label><label>ถึง${date('e2', r.a2)}</label></div><span class="small">${t === 'คำสั่ง' ? 'ถ้าเป็นคำสั่งไปราชการ ระบบลงเวลาจะเติมวันนี้ให้เอง' : 'ใช้ลงปฏิทินของผู้รับผิดชอบ'}</span></div>`;
-  const sr = t => !isSR(t) ? '' : `<div class="g2"><label>จาก<input id="ef1" maxlength="200" value="${esc(r.from)}"></label><label>ถึง<input id="et1" maxlength="200" value="${esc(r.rcv)}"></label></div>`;
+  const act = t => actBox(t, 'e1', 'e2', r), sr = t => refBox(t, 'erf', r.ref) + srBox(t, 'ef1', 'et1', r);
   box('แก้ไข ' + esc(r.no), `<label>เรื่อง<input id="es" maxlength="500" value="${esc(r.s)}" required></label><div class="g2"><label>เลขที่<input id="en" value="${esc(r.no)}" required></label><label>ลงวันที่${date('ed', r.d)}</label></div>
     <label>ไฟล์แนบ (PDF หรือรูป ไม่เกิน 15 MB)<input type="file" id="ex" accept="application/pdf,image/*"></label><p class="small muted" style="margin-top:-8px">${r.file ? 'มีไฟล์อยู่แล้ว เลือกใหม่เพื่อแทนที่' : 'ยังไม่มีไฟล์'}</p>${!r.file && v2() ? `<label style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="enf" ${r.nf ? 'checked' : ''}>ฉบับนี้ไม่ต้องมีไฟล์</label>` : ''}
-    <div id="es2">${act(r.t)}</div><div class="fl">ผู้รับผิดชอบ (เปิดไฟล์ได้)<div class="pp" id="pp">${w.map(x => `<label><input type="checkbox" value="${esc(x)}" ${r.to.includes(x) ? 'checked' : ''}>${esc(dep(x))}</label>`).join('')}</div></div>
+    <div id="es2">${act(r.t)}</div>${pickBox(r.to)}
     <label style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="em" ${!r.file && hasAct(r.t) ? 'checked' : ''}>แจ้งผู้รับผิดชอบทางอีเมลครั้งนี้</label>
-    <details><summary class="small" style="cursor:pointer;min-height:36px;font-weight:600">ข้อมูลอื่น (ประเภท ผู้ขอ ฝ่าย ผู้สั่งการ จาก–ถึง)</summary><div class="f" style="margin-top:10px"><div class="g2"><label>ประเภท<select id="ety">${opt([...new Set([...B.types.map(t => t.n), r.t])], r.t)}</select></label><label>ฝ่าย<select id="edp">${opt(B.depts, r.dep, B.depts.includes(r.dep) ? '' : 'เลือกฝ่าย')}</select></label></div>
+    <details><summary>ข้อมูลอื่น (${v3() && r.t === 'หนังสือรับ' ? 'ที่ต้นทาง ' : ''}ประเภท ผู้ขอ ฝ่าย ผู้สั่งการ จาก–ถึง)</summary><div class="f"><div class="g2"><label>ประเภท<select id="ety">${opt([...new Set([...B.types.map(t => t.n), r.t])], r.t)}</select></label><label>ฝ่าย<select id="edp">${opt(B.depts, r.dep, B.depts.includes(r.dep) ? '' : 'เลือกฝ่าย')}</select></label></div>
     <div class="g2"><label>ผู้ขอ<select id="eb">${opt([...new Set([r.by, ...B.people])], r.by)}</select></label><label>ผู้สั่งการ<select id="ec">${opt([...new Set([r.cmd, ...B.people])].filter(x => x), r.cmd, 'ไม่ระบุ')}</select></label></div><label>วันที่ออกคำสั่ง / วันที่สั่งการ${date('ecd', r.cd)}</label><div id="esr">${sr(r.t)}</div></div></details>`,
-    admin() ? `<button class="btn del" style="margin-right:auto" type="button" data-rm="${esc(r.id)}">ลบ</button>` : '');
+    v3() ? `<button class="btn del" style="margin-right:auto" type="button" data-can="${esc(r.id)}">ยกเลิกหนังสือ</button>` : admin() ? `<button class="btn del" style="margin-right:auto" type="button" data-rm="${esc(r.id)}">ลบ</button>` : '');
   $('#ety').onchange = e => { $('#es2').innerHTML = act(e.target.value); $('#esr').innerHTML = sr(e.target.value); };
-  $('#ef').onsubmit = e => { e.preventDefault(); run(async () => {
-    const t = val('ety'), p = { id: r.id, t, s: val('es'), no: val('en'), d: val('ed'), by: val('eb'), dep: val('edp'), cmd: val('ec'), cd: val('ecd'), a1: hasAct(t) ? val('e1') : r.a1, a2: hasAct(t) ? val('e2') : r.a2, from: isSR(t) ? val('ef1') : r.from, rcv: isSR(t) ? val('et1') : r.rcv, to: $$('#pp input:checked').map(c => c.value), notify: $('#em').checked, nf: $('#enf') ? $('#enf').checked : undefined };
+  $('#ef').onsubmit = e => { e.preventDefault(); if (noResp(e.target, val('ety'), $$('#pp input:checked'))) return; run(async () => {
+    const t = val('ety'), p = { id: r.id, t, s: val('es'), no: val('en'), d: val('ed'), by: val('eb'), dep: val('edp'), cmd: val('ec'), cd: val('ecd'), a1: hasAct(t) ? val('e1') : r.a1, a2: hasAct(t) ? val('e2') : r.a2, from: isSR(t) ? val('ef1') : r.from, rcv: isSR(t) ? val('et1') : r.rcv, to: $$('#pp input:checked').map(c => c.value), notify: $('#em').checked, nf: $('#enf') ? $('#enf').checked : undefined, ref: $('#erf') ? val('erf') : r.ref };
     const f = $('#ex').files[0];
-    if (f) { if (f.size > 15 * 1048576) throw new Error('ไฟล์ใหญ่เกิน 15 MB'); p.file = { name: f.name, type: f.type, data: await new Promise((ok, no) => { const x = new FileReader(); x.onload = () => ok(x.result.split(',')[1]); x.onerror = () => no(new Error('อ่านไฟล์ไม่ได้')); x.readAsDataURL(f); }) }; }
+    if (f) p.file = await fileOf(f);
     const x = await api('update', p); put(x.doc); if (S.done && S.done.id === x.doc.id) S.done = x.doc; dlg.close(); draw(); toast(['บันทึกแล้ว', x.sent ? 'แจ้งอีเมล ' + x.sent + ' คน' : '', ...x.warn].filter(k => k).join(' · '));
   }); };
 }
@@ -272,12 +368,12 @@ function editTeacher(id) {
 }
 function meBox() {
   const a = B.me.role === 'admin', R = { admin: 'แอดมิน และเจ้าหน้าที่ธุรการสารบรรณ', exec: 'ผู้บริหาร (ทำแทนเจ้าหน้าที่สารบรรณได้)', teacher: 'ครู' };
-  dlg.innerHTML = head(esc(B.me.name)) + `<div class="db f"><p>${R[B.me.role]}${B.me.dep ? '<br><span class="muted">' + esc(B.me.dep) + '</span>' : ''}</p>${a ? `<div class="fl">บทบาทที่ใช้ตอนนี้<div class="seg" style="justify-self:start"><button data-mode="work" class="${S.mode === 'work' ? 'on' : ''}">เจ้าหน้าที่สารบรรณ</button><button data-mode="admin" class="${S.mode === 'admin' ? 'on' : ''}">แอดมิน</button></div><span class="small muted" style="font-weight:400">เจ้าหน้าที่ = ออกเลข แก้ไข แนบไฟล์ · แอดมิน = เพิ่มหน้าจัดการ และปุ่มลบ</span></div>` : ''}<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${NFC}">ไประบบลงเวลา</a></div><p class="small muted">ใช้การเข้าสู่ระบบร่วมกับระบบลงเวลา ออกจากระบบได้ที่ระบบลงเวลา</p></div>`; show();
+  dlg.innerHTML = head(esc(B.me.name)) + `<div class="db f"><p>${R[B.me.role]}${B.me.dep ? '<br><span class="muted">' + esc(B.me.dep) + '</span>' : ''}</p>${a ? `<div class="fl">บทบาทที่ใช้ตอนนี้<div class="seg" style="justify-self:start"><button data-mode="work" class="${S.mode === 'work' ? 'on' : ''}">เจ้าหน้าที่สารบรรณ</button><button data-mode="admin" class="${S.mode === 'admin' ? 'on' : ''}">แอดมิน</button></div><span class="small muted" style="font-weight:400">เจ้าหน้าที่ = ออกเลข แก้ไข แนบไฟล์ · แอดมิน = เพิ่มหน้าจัดการ และลบถาวรฉบับที่ยกเลิกแล้ว</span></div>` : ''}<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${NFC}">ไประบบลงเวลา</a></div><p class="small muted">ใช้การเข้าสู่ระบบร่วมกับระบบลงเวลา ออกจากระบบได้ที่ระบบลงเวลา</p></div>`; show();
 }
 
 /* ---------- วาดหน้า ---------- */
-const keep = () => { if (S.pg === 'ask') ['s', 'd', 'dep', 'from', 'rcv', 'by'].forEach(i => { const e = $('#' + i); if (e) S.form[i] = e.value; }); };
-function go(p, t) { keep(); if (p === 'ask' && !t && !S.form.s) S.form.t = ''; S.pg = p; S.done = null; S.n = 40; if (p !== 'find') S.nf = false; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); draw(); scrollTo(0, 0); }
+const keep = () => { if (S.pg === 'ask') { ['s', 'd', 'dep', 'from', 'rcv', 'by', 'ref', 'a1', 'a2'].forEach(i => { const e = $('#' + i); if (e) S.form[i] = e.value; }); if ($('#pp') && $('#fr')) { S.form.to = $$('#fr #pp input:checked').map(c => c.value); S.form.notify = $('#fn').checked; } } };
+function go(p, t) { keep(); if (p === 'ask' && !t && !S.form.s) S.form.t = ''; S.pg = p; S.done = null; S.n = 40; if (p !== 'find') { S.st = ''; S.fy = null; } if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); draw(); scrollTo(0, 0); }
 function draw() {
   document.body.style.zoom = [1, 1.12, 1.25][S.fs];
   const app = $('#app'), nav = $('#tabs'), b = $('#bnav'), me = $('#me');
@@ -313,8 +409,15 @@ document.addEventListener('click', e => {
   else if (t.id === 'nfa') { if (ask2(t, 'กดอีกครั้งเพื่อยืนยัน')) { t.disabled = true; setNofile(found().map(r => r.id), true).catch(x => { t.disabled = false; toast(x.message); }); } }
   else if (t.id === 'ra') markRead(news());
   else if (t.id === 'chg') { keep(); S.form.t = ''; draw(); }
-  else if (k.find) { S.ft = k.find; S.fd = S.q = ''; go('find'); }
-  else if ('nofile' in k) { S.nf = true; S.ft = S.fd = S.q = ''; go('find'); }
+  else if (k.find) { S.ft = k.find; S.st = S.fd = S.q = ''; go('find'); }
+  else if (k.st) { S.st = k.st; S.fy = ''; S.ft = S.fd = S.q = ''; go('find'); }
+  else if (k.att) attach(byId(k.att));
+  else if (k.can) cancelBox(byId(k.can));
+  else if (k.uncan) { t.disabled = true; setCancel(k.uncan, false).catch(x => { t.disabled = false; toast(x.message); }); }
+  else if (k.rdr) { t.disabled = true; readers(k.rdr).catch(x => { t.disabled = false; $('#rd').innerHTML = ''; toast(x.message); }); }
+  else if (t.id === 'pr') printReg();
+  else if (t.id === 'xl') saveXlsx();
+  else if (t.id === 'ally') { S.fy = ''; draw(); }
   else if (k.open) openFile(t, k.open);
   else if (k.edit) edit(byId(k.edit));
   else if (k.view) view(byId(k.view));
@@ -331,7 +434,6 @@ document.addEventListener('click', e => {
   else if (t.id === 'li') goLogin();
   else if (t.id === 're' || t.id === 'rf') { ADM = null; load(); }
   else if (t.id === 'mr') { S.n += 60; draw(); }
-  else if (t.id === 'nfx') { S.nf = false; draw(); }
   else if (t.id === 'again') { S.done = null; S.form.t = ''; draw(); }
   else if (t.id === 'bk') { const h = t.innerHTML; t.disabled = true; t.innerHTML = '<span class="spin"></span> กำลังสำรอง'; api('backup').then(r => toast('สำรองแล้ว: ' + r.name), x => toast(x.message)).finally(() => { if (t.isConnected) { t.disabled = false; t.innerHTML = h; } }); }
   else if (t.id === 'cp') (navigator.clipboard ? navigator.clipboard.writeText(S.done.no) : Promise.reject()).then(() => toast('คัดลอกแล้ว'), () => toast('คัดลอกไม่ได้ กดค้างที่เลขเพื่อคัดลอก'));
@@ -341,19 +443,28 @@ dlg.addEventListener('cancel', e => { if (BUSY) e.preventDefault(); });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'fm') return; e.preventDefault(); keep();
   const f = S.form; if (!f.rid) f.rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);      // ส่งซ้ำด้วยรหัสเดิม = ได้เลขเดิม
-  run(async () => { const r = await api('request', { ...f, dep: f.dep || B.me.dep, from: isSR(f.t) ? f.from : '', rcv: isSR(f.t) ? f.rcv : '' }); put(r.doc); S.done = r.doc; Object.assign(f, { s: '', from: '', rcv: '', by: '', rid: '', d: today() }); draw(); scrollTo(0, 0); load(); });
+  if (v3() && officer() && noResp(e.target, f.t, f.to)) return;
+  run(async () => {
+    const sr = isSR(f.t), ac = officer() && hasAct(f.t), r = await api('request', { ...f, dep: f.dep || B.me.dep, from: sr ? f.from : '', rcv: sr ? f.rcv : '', ref: f.t === 'หนังสือรับ' ? f.ref : '', a1: ac ? f.a1 : '', a2: ac ? f.a2 : '', file: S.file && v3() ? await fileOf(S.file) : undefined });
+    put(r.doc); S.done = r.doc; S.file = null; Object.assign(f, { s: '', from: '', rcv: '', ref: '', by: '', rid: '', to: [], a1: '', a2: '', notify: false, d: today() }); draw(); scrollTo(0, 0);
+    const m = [r.sent ? 'แจ้งอีเมล ' + r.sent + ' คน' : '', ...(r.warn || [])].filter(x => x).join(' · '); if (m) toast(m); load();
+  });
 });
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.type === 'date') t.nextElementSibling.firstChild.textContent = td(t.value);
   if (t.form && t.form.id === 'fm') S.form.rid = '';
   if (t.id === 'q') { S.q = t.value; S.n = 40; const p = t.selectionStart; draw(); const n = $('#q'); n.focus(); n.setSelectionRange(p, p); }
+  if (t.id === 'fx') { S.file = t.files[0] || null; $('#fxn').textContent = S.file ? 'เลือกแล้ว: ' + S.file.name : ''; }
+  if (t.id === 'fy') { S.fy = t.value; S.n = 40; draw(); }
+  if (t.id === 'fst') { S.st = t.value; S.n = 40; draw(); }
+  if (/^r[t12]$/.test(t.id)) { S[t.id] = t.value; $('#rn').textContent = regN(sumYear()); }
   if (t.id === 'ft') { S.ft = t.value; S.n = 40; draw(); }
   if (t.id === 'fd') { S.fd = t.value; S.n = 40; draw(); }
-  if (t.id === 'yr') { S.yr = t.value; draw(); }
+  if (t.id === 'yr') { S.yr = t.value; S.r1 = S.r2 = ''; draw(); }
 });
 document.addEventListener('click', e => { if (e.target.type === 'date') try { e.target.showPicker(); } catch (x) {} });
-const fromHash = () => { const h = location.hash.slice(1), T = { order: 'คำสั่ง', news: 'ประกาศ' }[h]; if (T) { S.pg = 'find'; S.ft = T; S.fd = S.q = ''; S.nf = false; } else if (PG.some(p => p[0] === h)) S.pg = h; };
+const fromHash = () => { const h = location.hash.slice(1), T = { order: 'คำสั่ง', news: 'ประกาศ' }[h]; if (T) { S.pg = 'find'; S.ft = T; S.fd = S.q = ''; S.st = ''; } else if (PG.some(p => p[0] === h)) S.pg = h; };
 addEventListener('hashchange', () => { keep(); fromHash(); if (B) draw(); });
 let seen = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - seen > 120000 && !typing()) { seen = Date.now(); load(); } });
 fromHash(); load();

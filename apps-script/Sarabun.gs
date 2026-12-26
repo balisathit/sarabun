@@ -4,12 +4,13 @@
  * ติดตั้ง (ด้วยบัญชี bali.sarabun):
  *   1) วางไฟล์นี้ในโปรเจกต์ Apps Script ใหม่ → เลือกฟังก์ชัน setup → Run (สร้างสำเนาทะเบียนไว้ทดสอบ)
  *   2) Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → ส่งลิงก์ /exec ให้หน้าเว็บ
+ *   ★ วางโค้ดรุ่นใหม่: Run ฟังก์ชัน setupBackup ก่อน 1 ครั้ง (อนุญาตสิทธิ์ + ตั้งสำรองทุกคืน) แล้วค่อย Deploy เวอร์ชันใหม่
  *   3) ใช้จริง: Run ฟังก์ชัน goLive · กลับไปทดสอบ: backToTest
  *
  * สิทธิ์ (บทบาทมาจากระบบลงเวลา NFC):
  *   แอดมิน NFC   = แอดมิน + เจ้าหน้าที่สารบรรณ
- *   ผู้บริหาร NFC = ทำแทนเจ้าหน้าที่สารบรรณได้ (ออกเลขแทน แก้ไข แนบไฟล์ เปิดได้ทุกฉบับ) · ลบ/ตั้งค่าไม่ได้
- *   คนอื่น       = ครู (ขอเลขของตัวเอง เปิดเฉพาะไฟล์ที่มีสิทธิ์) */
+ *   ผู้บริหาร NFC = ทำแทนเจ้าหน้าที่สารบรรณได้ (ออกเลขแทน แก้ไข ยกเลิก แนบไฟล์ เปิดได้ทุกฉบับ) · ลบถาวร/ตั้งค่าไม่ได้
+ *   คนอื่น       = ครู (ขอเลขและแนบไฟล์ของตัวเอง เปิดเฉพาะไฟล์ที่มีสิทธิ์) */
 
 const TZ = 'Asia/Bangkok';
 const LIVE_SHEET = '1uzlq43yF37Ro8M6THcOd9sjmXAXIkBW4rPZUPS9AY7Y';
@@ -22,9 +23,9 @@ const DEPTS = ['บริหารงานวิชาการ', 'บริห
 const ALL = 'ทั้งหมด', MAX_FILE = 15 * 1024 * 1024;
 const MIME = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
 // คอลัมน์แท็บ Database (เริ่ม 0)
-const D = { ID: 0, REQ: 1, REQNO: 2, BY: 3, DEP: 4, TYPE: 5, SUBJ: 6, ST: 7, NO: 8, DATE: 9, FILE: 10, CMD: 11, RESP: 12, CDATE: 13, FROM: 14, TO: 15, RUN: 16, A1: 17, A2: 18, CAL: 19, NOTI: 20, FAT: 21, NOF: 22 };
-const DW = 23;
-const HEAD_FIX = { 14: 'วันที่ออกคำสั่ง', 15: 'ผู้ส่ง', 16: 'ถึง', 17: 'RunningNumber', 18: 'วันปฏิบัติเริ่มต้น', 19: 'วันปฏิบัติสิ้นสุด', 20: 'ปฏิทิน (ระบบใช้)', 21: 'แจ้งผู้รับผิดชอบเมื่อ', 22: 'แนบไฟล์เมื่อ', 23: 'ไม่ต้องมีไฟล์' };
+const D = { ID: 0, REQ: 1, REQNO: 2, BY: 3, DEP: 4, TYPE: 5, SUBJ: 6, ST: 7, NO: 8, DATE: 9, FILE: 10, CMD: 11, RESP: 12, CDATE: 13, FROM: 14, TO: 15, RUN: 16, A1: 17, A2: 18, CAL: 19, NOTI: 20, FAT: 21, NOF: 22, REF: 23, CAN: 24 };
+const DW = 25;
+const HEAD_FIX = { 14: 'วันที่ออกคำสั่ง', 15: 'ผู้ส่ง', 16: 'ถึง', 17: 'RunningNumber', 18: 'วันปฏิบัติเริ่มต้น', 19: 'วันปฏิบัติสิ้นสุด', 20: 'ปฏิทิน (ระบบใช้)', 21: 'แจ้งผู้รับผิดชอบเมื่อ', 22: 'แนบไฟล์เมื่อ', 23: 'ไม่ต้องมีไฟล์', 24: 'ที่ (หนังสือต้นทาง)', 25: 'ยกเลิก (เหตุผล)' };
 
 /* ========================= ติดตั้ง / สลับโหมด (กด Run เองใน Apps Script) ========================= */
 const prop_ = () => PropertiesService.getScriptProperties();
@@ -75,8 +76,8 @@ function doPost(e) {
   } catch (err) { return json_({ ok: false, error: String(err.message || err), code: err.code || '' }); }
 }
 const ACTIONS = {
-  boot: { fn: boot_ }, request: { fn: request_ }, open: { fn: open_ }, read: { fn: read_ },
-  update: { fn: update_, role: 'officer' }, nofile: { fn: nofile_, role: 'officer' },
+  boot: { fn: boot_ }, request: { fn: request_ }, open: { fn: open_ }, read: { fn: read_ }, attach: { fn: attach_ },
+  update: { fn: update_, role: 'officer' }, nofile: { fn: nofile_, role: 'officer' }, cancel: { fn: cancel_, role: 'officer' }, readers: { fn: readers_, role: 'officer' },
   remove: { fn: remove_, role: 'admin' }, admin: { fn: adminInfo_, role: 'admin' }, setType: { fn: setType_, role: 'admin' }, delType: { fn: delType_, role: 'admin' },
   setTeacher: { fn: setTeacher_, role: 'admin' }, delTeacher: { fn: delTeacher_, role: 'admin' }, backup: { fn: backup_, role: 'admin' }
 };
@@ -145,7 +146,9 @@ function matchTeacher_(u) {
 }
 
 /* ========================= ทะเบียน ========================= */
-function docRows_() { return rows_(sh_(SH_DOC), DW); }
+// อ่านทั้งทะเบียน (ชีตที่คอลัมน์ยังไม่ครบ → เติมช่องว่างให้ ไม่ให้พัง)
+function docRows_() { const s = sh_(SH_DOC), w = Math.min(DW, s.getMaxColumns()); return rows_(s, w).map(r => { while (r.length < DW) r.push(''); return r; }); }
+function gone_(r) { return String(r[D.ST]).indexOf('ยกเลิก') >= 0; }
 function resp_(v) { return String(v || '').split(',').map(x => x.trim()).filter(x => x); }
 function isMine_(r, me) { return resp_(r[D.RESP]).some(x => x === ALL || x === me.name || (me.dep && x === 'ฝ่าย' + me.dep)); }
 function canOpen_(r, me) { return me.officer || r[D.TYPE] === 'คำสั่ง' || r[D.TYPE] === 'ประกาศ' || String(r[D.BY]).trim() === me.name || isMine_(r, me); }
@@ -158,15 +161,29 @@ function reads_(me) {
 }
 function mark_(me, ids) {
   if (!ids.length) return;
-  const at = stamp_(), s = sh_(SH_READ, ['รหัสผู้อ่าน', 'ID เอกสาร', 'เมื่อ']);
-  lock_(() => { const n = s.getLastRow() + 1; if (n + ids.length > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), ids.length + 200); s.getRange(n, 1, ids.length, 3).setValues(ids.map(x => [me.key, x, at])); });
+  const at = stamp_(), s = sh_(SH_READ, ['รหัสผู้อ่าน', 'ID เอกสาร', 'เมื่อ', 'ชื่อ']);
+  lock_(() => {
+    if (!String(s.getRange(1, 4).getValue())) s.getRange(1, 4).setValue('ชื่อ');
+    const n = s.getLastRow() + 1; if (n + ids.length > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), ids.length + 200);
+    s.getRange(n, 1, ids.length, 4).setValues(ids.map(x => [me.key, x, at, me.name]));
+  });
+}
+// ใครเปิดอ่านแล้วบ้าง: กระจาย "ทั้งหมด/ฝ่าย…" เป็นรายคน แล้วเทียบกับ ReadLog
+function readers_(p) {
+  const { r } = find_(p.id), to = resp_(r[D.RESP]), id = String(r[D.ID]), at = {}, byKey = {};
+  const T = teachers_(); T.forEach(t => { if (t.nfc) byKey[t.nfc] = t.name; });
+  const s = ss_().getSheetByName(SH_READ);
+  if (s) rows_(s, 4).forEach(x => { if (String(x[1]) !== id) return; const n = String(x[3] || byKey[String(x[0])] || ''), d = stampOf_(x[2]); if (n && (!at[n] || at[n] < d)) at[n] = d; });
+  const people = T.filter(t => to.some(x => x === ALL || x === t.name || (t.dep && x === 'ฝ่าย' + t.dep))).map(t => ({ name: t.name, at: at[t.name] || '' }));
+  to.forEach(x => { if (x !== ALL && !/^ฝ่าย/.test(x) && !people.some(q => q.name === x)) people.push({ name: x, at: at[x] || '' }); });
+  return { people, since: stampOf_(r[D.NOTI]) };
 }
 function read_(p, me) {
   const want = (Array.isArray(p.ids) ? p.ids : []).map(String).slice(0, 300);
   mark_(me, docRows_().filter(r => want.indexOf(String(r[D.ID])) >= 0 && isMine_(r, me)).map(r => String(r[D.ID])));
   return {};
 }
-function isNew_(r, me, reads) { const n = stampOf_(r[D.NOTI]), at = reads[String(r[D.ID])], f = stampOf_(r[D.FAT]); return !!n && isMine_(r, me) && (!at || (!!f && at < f)); }
+function isNew_(r, me, reads) { const n = stampOf_(r[D.NOTI]), at = reads[String(r[D.ID])], f = stampOf_(r[D.FAT]); return !!n && !gone_(r) && isMine_(r, me) && (!at || (!!f && at < f)); }
 // "ฉบับนี้ไม่ต้องมีไฟล์" → ออกจากรายการรอแนบไฟล์ (เปลี่ยนกลับได้)
 function nofile_(p, me) {
   const want = (Array.isArray(p.ids) ? p.ids : []).map(String).slice(0, 500), on = !!p.on;
@@ -183,7 +200,7 @@ function nofile_(p, me) {
 function out_(r, me, reads) {
   return { id: String(r[D.ID]), no: String(r[D.NO]), t: String(r[D.TYPE]), s: String(r[D.SUBJ]), by: String(r[D.BY]), dep: String(r[D.DEP]), d: day_(r[D.DATE]), rd: day_(r[D.REQ]),
            from: String(r[D.FROM] || ''), rcv: String(r[D.TO] || ''), cmd: String(r[D.CMD] || ''), cd: day_(r[D.CDATE]), a1: day_(r[D.A1]), a2: day_(r[D.A2]), to: resp_(r[D.RESP]),
-           file: !!link_(r[D.FILE]), can: canOpen_(r, me), mine: isMine_(r, me), nf: r[D.NOF] === true, un: !!reads && isNew_(r, me, reads) };
+           file: !!link_(r[D.FILE]), can: canOpen_(r, me), mine: isMine_(r, me), nf: r[D.NOF] === true, ref: String(r[D.REF] || ''), x: gone_(r) ? String(r[D.CAN] || 'ยกเลิก') : '', un: !!reads && isNew_(r, me, reads) };
 }
 function link_(v) { const m = /https:\/\/(?:drive|docs)\.google\.com\/[^\s"'<>]+/.exec(String(v || '')); return m ? m[0] : ''; }
 function types_() { return rows_(sh_(SH_TYPE), 4).filter(r => r[0] && r[1]).map(r => ({ id: String(r[0]), n: String(r[1]).trim(), icon: String(r[2] || ''), f: String(r[3] || '').trim() || '{run_th}/{year_th}' })); }
@@ -200,9 +217,49 @@ function thisYear_() { return Number(Utilities.formatDate(new Date(), TZ, 'yyyy'
 
 function boot_(p, me) {
   const rows = docRows_().filter(r => r[D.ID]), y = thisYear_(), reads = reads_(me);
-  return { v: 2, me: { name: me.name, dep: me.dep, role: me.role, matched: me.matched }, live: isLive_(), depts: DEPTS, today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'),
+  return { v: 3, me: { name: me.name, dep: me.dep, role: me.role, matched: me.matched }, live: isLive_(), depts: DEPTS, today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'),
            types: types_().map(t => Object.assign(t, { next: fmtNo_(t.f, nextRun_(rows, t.n, y), y) })),
-           people: me.officer ? teachers_().map(t => t.name) : [], docs: rows.reverse().map(r => out_(r, me, reads)) };
+           people: me.officer ? teachers_().map(t => t.name) : [], docs: rows.reverse().map(r => { const o = out_(r, me, reads); if (o.x && !p.w) o.s = '(ยกเลิกแล้ว) ' + o.s; return o; }) };       // w = หน้าเว็บรุ่นที่แสดงสถานะยกเลิกเอง · ที่อื่น (บอท) ให้เห็นในชื่อเรื่อง
+}
+/* เขียนทั้งแถว (ใช้ร่วมกันทุกคำสั่งที่แก้เอกสาร): fn รับสำเนาแถว แก้แล้วคืน · ทำในล็อก อ่านค่าล่าสุดก่อนเสมอ */
+function patch_(id, fn) {
+  ensureHead_();
+  return lock_(() => {
+    const { rows, i, r, at } = find_(id), n = r.slice();
+    fn(n, r, rows, i);
+    [D.NOTI, D.FAT].forEach(k => { n[k] = stampOf_(n[k]); });
+    const w = n.slice(D.BY); w[D.NO - D.BY] = "'" + n[D.NO];
+    [D.SUBJ, D.FROM, D.TO, D.CAN].forEach(k => { w[k - D.BY] = safe_(String(n[k] || '')); });
+    if (n[D.REF]) w[D.REF - D.BY] = "'" + n[D.REF];
+    sh_(SH_DOC).getRange(at, D.BY + 1, 1, w.length).setValues([w]);
+    return n;
+  });
+}
+function setFile_(n, url) { n[D.FILE] = url; n[D.FAT] = stamp_(); n[D.NOF] = ''; if (resp_(n[D.RESP]).length) n[D.NOTI] = n[D.FAT]; }
+function validTo_(list, keep) {
+  const valid = [ALL].concat(DEPTS.map(x => 'ฝ่าย' + x), teachers_().map(t => t.name));
+  const to = (Array.isArray(list) ? list : []).map(x => txt_(x)).filter((x, i, a) => x && a.indexOf(x) === i);
+  if (to.some(x => valid.indexOf(x) < 0 && keep.indexOf(x) < 0)) throw new Error('มีชื่อผู้รับผิดชอบที่ไม่อยู่ในรายชื่อ');
+  return to;
+}
+function days_(p) {
+  const a1 = isDay_(p.a1), a2 = isDay_(p.a2);
+  if (a2 && !a1) throw new Error('ใส่วันปฏิบัติเริ่มต้นด้วย');
+  if (a2 && a2 < a1) throw new Error('วันปฏิบัติสิ้นสุดอยู่ก่อนวันเริ่มต้น');
+  return [a1, a2];
+}
+// หลังบันทึก: ปรับปฏิทิน + ส่งอีเมล (ถ้าติ๊ก) · ล้มเหลวไม่ทำให้การบันทึกเสีย แค่เตือน
+function after_(row, notify, warn) {
+  const id = String(row[D.ID]), to = resp_(row[D.RESP]), emails = to.length ? emailsOf_(to) : [], a1 = day_(row[D.A1]), a2 = day_(row[D.A2]);
+  try {
+    const c = row.slice(); c[D.A1] = a1; c[D.A2] = a2;
+    const cal = calendar_(c, emails);
+    if (cal !== String(row[D.CAL] || '')) { row[D.CAL] = cal; lock_(() => { sh_(SH_DOC).getRange(find_(id).at, D.CAL + 1).setValue(cal); }); }
+  } catch (e) { warn.push('ลงปฏิทินไม่สำเร็จ'); }
+  if (!notify || !to.length) return 0;
+  if (!emails.length) { warn.push('ไม่ได้ส่งอีเมล เพราะผู้รับผิดชอบยังไม่มีอีเมลในระบบ'); return 0; }
+  if (mail_(emails, '[สารบรรณ] ' + row[D.SUBJ] + ' (' + row[D.NO] + ')', [['ประเภท', row[D.TYPE]], ['เลขที่', row[D.NO]], ['เรื่อง', row[D.SUBJ]], ['จาก', row[D.FROM] || '-'], ['ผู้สั่งการ', row[D.CMD] || '-'], ['ผู้รับผิดชอบ', to.join(', ')], ['วันปฏิบัติ', a1 ? a1 + (a2 && a2 !== a1 ? ' ถึง ' + a2 : '') : '-']], WEB + '#mine')) return emails.length;
+  warn.push('ส่งอีเมลไม่สำเร็จ (อาจเกินโควตาของวันนี้)'); return 0;
 }
 function request_(p, me) {
   const type = types_().find(t => t.n === p.t), s = txt_(p.s, 500), d = isDay_(p.d), dep = txt_(p.dep, 60);
@@ -212,25 +269,60 @@ function request_(p, me) {
   if (DEPTS.indexOf(dep) < 0) throw new Error('เลือกฝ่าย');
   let by = me.name;
   if (me.officer && p.by && p.by !== me.name) { if (!teachers_().some(t => t.name === p.by)) throw new Error('ไม่พบชื่อผู้ขอ'); by = p.by; }
+  // ตรวจทุกอย่างให้ผ่านก่อนออกเลข (ไฟล์เสีย/ชื่อผิด ต้องไม่เสียเลข)
+  const to = me.officer ? validTo_(p.to, []) : [], [a1, a2] = me.officer ? days_(p) : ['', ''], blob = p.file ? fileBlob_(p.file) : null;
+  ensureHead_();
   const c = CacheService.getScriptCache(), rk = /^[\w-]{8,40}$/.test(p.rid || '') ? 'r:' + me.key + ':' + p.rid : '';
   const res = lock_(() => {
     const dup = rk && c.get(rk);                    // กดซ้ำ/เน็ตหลุดแล้วส่งใหม่ → ได้เลขเดิม ไม่ออกเลขซ้ำ
-    if (dup) return { row: JSON.parse(dup), dup: true };
-    const sh = sh_(SH_DOC), y = thisYear_(), run = nextRun_(docRows_(), type.n, y), no = fmtNo_(type.f, run, y);
-    const row = [Utilities.getUuid(), new Date(), '-', by, dep, type.n, safe_(s), 'ออกเลขแล้ว', "'" + no, d, '', '', '', '', safe_(txt_(p.from)), safe_(txt_(p.rcv)), run, '', '', '', '', '', ''];
+    if (dup) return { id: dup, dup: true };
+    const sh = sh_(SH_DOC), y = thisYear_(), run = nextRun_(docRows_(), type.n, y), no = fmtNo_(type.f, run, y), id = Utilities.getUuid(), ref = txt_(p.ref, 80);
+    const row = Array(DW).fill('');
+    row[D.ID] = id; row[D.REQ] = new Date(); row[D.REQNO] = '-'; row[D.BY] = by; row[D.DEP] = dep; row[D.TYPE] = type.n; row[D.SUBJ] = safe_(s); row[D.ST] = 'ออกเลขแล้ว'; row[D.NO] = "'" + no; row[D.DATE] = d;
+    row[D.FROM] = safe_(txt_(p.from)); row[D.TO] = safe_(txt_(p.rcv)); row[D.RUN] = run; row[D.REF] = ref ? "'" + ref : ''; row[D.RESP] = to.join(', '); row[D.A1] = a1; row[D.A2] = a2; row[D.NOTI] = to.length ? stamp_() : '';
     const at = sh.getLastRow() + 1;
     if (at > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 20);
     sh.getRange(at, 1, 1, DW).setValues([row]);
-    row[D.NO] = no; row[D.SUBJ] = s; row[D.FROM] = txt_(p.from); row[D.TO] = txt_(p.rcv); row[D.REQ] = Utilities.formatDate(row[D.REQ], TZ, 'yyyy-MM-dd');
-    if (rk) c.put(rk, JSON.stringify(row), 1200);
-    return { row };
+    if (rk) c.put(rk, id, 1200);
+    return { id, no };
   });
-  const r = res.row;
+  const warn = [];
+  let r = find_(res.id).r, sent = 0;
+  if (blob && !link_(r[D.FILE])) {
+    try { const url = saveBlob_(blob); r = patch_(res.id, n => setFile_(n, url)); } catch (e) { warn.push('ออกเลขแล้ว แต่แนบไฟล์ไม่สำเร็จ แนบใหม่ได้ภายหลัง'); }
+  }
   if (!res.dup) {
-    act_(me, 'ออกเลข' + type.n, r[D.NO], s + (by !== me.name ? ' · ขอแทน ' + by : ''));
+    act_(me, 'ออกเลข' + type.n, r[D.NO], s + (by !== me.name ? ' · ขอแทน ' + by : '') + (link_(r[D.FILE]) ? ' · แนบไฟล์' : ''));
+    if (to.length) { if (isMine_(r, me)) mark_(me, [res.id]); sent = after_(r, p.notify, warn); }
     if (!me.admin) mail_([OFFICER_EMAIL], '[สารบรรณ] ' + by + ' ขอเลข' + type.n + ' ' + r[D.NO], [['ผู้ขอ', by], ['ฝ่าย', dep], ['ประเภท', type.n], ['เลขที่', r[D.NO]], ['เรื่อง', s]], WEB);
   }
-  return { doc: out_(r, me) };
+  return { doc: out_(r, me), warn, sent };
+}
+// แนบไฟล์: ผู้ขอแนบของตัวเองได้เมื่อยังไม่มีไฟล์ · เปลี่ยนไฟล์ที่มีแล้วเป็นหน้าที่เจ้าหน้าที่ (กันเปลี่ยนฉบับที่ลงนามแล้ว)
+function attach_(p, me) {
+  const ok = r => {
+    if (!me.officer && String(r[D.BY]).trim() !== me.name) throw new Error('แนบได้เฉพาะหนังสือที่ท่านเป็นผู้ขอ');
+    if (gone_(r)) throw new Error('หนังสือนี้ยกเลิกแล้ว');
+    if (!me.officer && link_(r[D.FILE])) throw new Error('มีไฟล์แล้ว ถ้าต้องการเปลี่ยนให้แจ้งเจ้าหน้าที่สารบรรณ');
+  };
+  ok(find_(p.id).r);
+  const url = saveBlob_(fileBlob_(p.file || {}));
+  const row = patch_(p.id, (n, r) => { ok(r); setFile_(n, url); });
+  if (isMine_(row, me)) mark_(me, [String(row[D.ID])]);
+  act_(me, 'แนบไฟล์' + row[D.TYPE], row[D.NO], row[D.SUBJ]);
+  return { doc: out_(row, me) };
+}
+// ยกเลิกหนังสือ: เลขยังอยู่ในทะเบียน ไม่นำไปออกซ้ำ · on=false = เรียกคืน
+function cancel_(p, me) {
+  const why = txt_(p.why, 200), on = p.on !== false;
+  if (on && !why) throw new Error('ใส่เหตุผลที่ยกเลิก');
+  const row = patch_(p.id, n => {
+    if (gone_(n) === on) throw new Error(on ? 'หนังสือนี้ยกเลิกไปแล้ว' : 'หนังสือนี้ไม่ได้ยกเลิกอยู่');
+    n[D.ST] = on ? 'ยกเลิก' : 'ออกเลขแล้ว'; n[D.CAN] = on ? why + ' (' + me.name + ' · ' + stamp_().slice(0, 16) + ')' : '';
+  });
+  const warn = []; after_(row, false, warn);
+  act_(me, (on ? 'ยกเลิก' : 'เรียกคืน') + row[D.TYPE], row[D.NO], row[D.SUBJ] + (on ? ' · เหตุผล: ' + why : ''));
+  return { doc: out_(row, me), warn };
 }
 function find_(id) {
   const rows = docRows_(), i = rows.findIndex(r => String(r[D.ID]) === String(id || '') && r[D.ID]);
@@ -248,59 +340,45 @@ function open_(p, me) {
   return { url };
 }
 function update_(p, me) {
-  const s = txt_(p.s, 500), no = txt_(p.no, 80), d = isDay_(p.d), a1 = isDay_(p.a1), a2 = isDay_(p.a2), dep = txt_(p.dep, 60);
+  const s = txt_(p.s, 500), no = txt_(p.no, 80), d = isDay_(p.d), dep = txt_(p.dep, 60), [a1, a2] = days_(p);
   if (!s || !no || !d) throw new Error('ใส่เรื่อง เลขที่ และวันที่ให้ครบ');
-  if (a2 && !a1) throw new Error('ใส่วันปฏิบัติเริ่มต้นด้วย');
-  if (a2 && a2 < a1) throw new Error('วันปฏิบัติสิ้นสุดอยู่ก่อนวันเริ่มต้น');
   if (!types_().some(t => t.n === p.t)) throw new Error('ประเภทเอกสารไม่ถูกต้อง');
   if (DEPTS.indexOf(dep) < 0) throw new Error('เลือกฝ่าย');
-  const names = teachers_().map(t => t.name), valid = [ALL].concat(DEPTS.map(x => 'ฝ่าย' + x), names);
-  const cur = find_(p.id).r, keepTo = resp_(cur[D.RESP]), to = (Array.isArray(p.to) ? p.to : []).map(x => txt_(x)).filter((x, i, a) => a.indexOf(x) === i);
-  if (to.some(x => valid.indexOf(x) < 0 && keepTo.indexOf(x) < 0)) throw new Error('มีชื่อผู้รับผิดชอบที่ไม่อยู่ในรายชื่อ');
-  const by = names.indexOf(p.by) >= 0 || p.by === String(cur[D.BY]) ? p.by : String(cur[D.BY]);
-  const cmd = !p.cmd || names.indexOf(p.cmd) >= 0 || p.cmd === String(cur[D.CMD]) ? txt_(p.cmd) : String(cur[D.CMD]);
-  let url = '';
-  if (p.file) url = saveFile_(p.file);
-  ensureHead_();
-  const row = lock_(() => {
-    const { rows, i, r, at } = find_(p.id), y = reqYear_(r);
+  const cur = find_(p.id).r, names = teachers_().map(t => t.name), to = validTo_(p.to, resp_(cur[D.RESP]));
+  if (gone_(cur)) throw new Error('หนังสือนี้ยกเลิกแล้ว เรียกคืนก่อนแก้ไข');
+  const url = p.file ? saveBlob_(fileBlob_(p.file)) : '';
+  const row = patch_(p.id, (n, r, rows, i) => {
+    const y = reqYear_(r);
     if (rows.some((x, j) => j !== i && String(x[D.TYPE]) === p.t && reqYear_(x) === y && ar_(x[D.NO]) === ar_(no))) throw new Error('เลขที่ ' + no + ' มีอยู่แล้วในประเภทนี้');
-    const run = String(r[D.NO]) === no ? (Number(r[D.RUN]) || runOf_(no)) : runOf_(no);
-    const n = r.slice();
-    n[D.BY] = by; n[D.DEP] = dep; n[D.TYPE] = p.t; n[D.SUBJ] = s; n[D.NO] = no; n[D.DATE] = d; n[D.CMD] = cmd; n[D.RESP] = to.join(', '); n[D.CDATE] = isDay_(p.cd);
-    n[D.FROM] = txt_(p.from); n[D.TO] = txt_(p.rcv); n[D.RUN] = run || ''; n[D.A1] = a1; n[D.A2] = a2; if (url) n[D.FILE] = url;
-    const had = resp_(r[D.RESP]), now = stamp_();
-    if (to.length && (url || to.some(x => had.indexOf(x) < 0))) n[D.NOTI] = now;
-    if (url) { n[D.FAT] = now; n[D.NOF] = ''; } else if (typeof p.nf === 'boolean') n[D.NOF] = p.nf && !link_(r[D.FILE]) ? true : '';
-    n[D.NOTI] = stampOf_(n[D.NOTI]); n[D.FAT] = stampOf_(n[D.FAT]);
-    const w = n.slice(D.BY); w[D.NO - D.BY] = "'" + no; [D.SUBJ, D.FROM, D.TO].forEach(k => { w[k - D.BY] = safe_(n[k]); });
-    sh_(SH_DOC).getRange(at, D.BY + 1, 1, w.length).setValues([w]);
-    return n;
+    n[D.RUN] = (String(r[D.NO]) === no ? Number(r[D.RUN]) || runOf_(no) : runOf_(no)) || '';
+    if (names.indexOf(p.by) >= 0) n[D.BY] = p.by;
+    if (!p.cmd || names.indexOf(p.cmd) >= 0) n[D.CMD] = txt_(p.cmd);
+    n[D.DEP] = dep; n[D.TYPE] = p.t; n[D.SUBJ] = s; n[D.NO] = no; n[D.DATE] = d; n[D.RESP] = to.join(', '); n[D.CDATE] = isDay_(p.cd);
+    n[D.FROM] = txt_(p.from); n[D.TO] = txt_(p.rcv); n[D.A1] = a1; n[D.A2] = a2; if (typeof p.ref === 'string') n[D.REF] = txt_(p.ref, 80);
+    const had = resp_(r[D.RESP]);
+    if (url) setFile_(n, url); else if (typeof p.nf === 'boolean') n[D.NOF] = p.nf && !link_(r[D.FILE]) ? true : '';
+    if (to.some(x => had.indexOf(x) < 0)) n[D.NOTI] = stamp_();
   });
   if (isMine_(row, me)) mark_(me, [String(row[D.ID])]);          // คนที่บันทึกเอง ถือว่าเห็นแล้ว
-  const warn = [];
-  const emails = to.length ? emailsOf_(to) : [];
-  try { const cal = calendar_(row, emails); if (cal !== String(row[D.CAL] || '')) { row[D.CAL] = cal; lock_(() => { sh_(SH_DOC).getRange(find_(p.id).at, D.CAL + 1).setValue(cal); }); } } catch (e) { warn.push('ลงปฏิทินไม่สำเร็จ'); }
-  let sent = 0;
-  if (p.notify) {
-    if (!emails.length) warn.push('ไม่ได้ส่งอีเมล เพราะผู้รับผิดชอบยังไม่มีอีเมลในระบบ');
-    else if (mail_(emails, '[สารบรรณ] ' + s + ' (' + no + ')', [['ประเภท', p.t], ['เลขที่', no], ['เรื่อง', s], ['จาก', txt_(p.from) || '-'], ['ผู้สั่งการ', cmd || '-'], ['ผู้รับผิดชอบ', to.join(', ')], ['วันปฏิบัติ', a1 ? a1 + (a2 && a2 !== a1 ? ' ถึง ' + a2 : '') : '-']], WEB + '#mine')) sent = emails.length;
-    else warn.push('ส่งอีเมลไม่สำเร็จ (อาจเกินโควตาของวันนี้)');
-  }
+  const warn = [], sent = after_(row, p.notify, warn);
   act_(me, 'แก้ไข' + p.t, no, s + (url ? ' · แนบไฟล์' : '') + (sent ? ' · แจ้งอีเมล ' + sent + ' คน' : ''));
   return { doc: out_(row, me), warn, sent };
 }
-function saveFile_(f) {
+function fileBlob_(f) {
   if (MIME.indexOf(f.type) < 0) throw new Error('แนบได้เฉพาะ PDF หรือรูปภาพ');
-  const b = Utilities.base64Decode(String(f.data || ''));
+  let b; try { b = Utilities.base64Decode(String(f.data || '')); } catch (e) { throw new Error('อ่านไฟล์ไม่ได้ ลองเลือกใหม่'); }
   if (!b.length) throw new Error('ไฟล์ว่าง');
   if (b.length > MAX_FILE) throw new Error('ไฟล์ใหญ่เกิน 15 MB');
-  const file = DriveApp.getFolderById(isLive_() ? LIVE_FOLDER : prop_().getProperty('TEST_FOLDER')).createFile(Utilities.newBlob(b, f.type, txt_(f.name, 120) || 'เอกสาร'));
+  return Utilities.newBlob(b, f.type, txt_(f.name, 120) || 'เอกสาร');
+}
+function saveBlob_(blob) {
+  const file = DriveApp.getFolderById(isLive_() ? LIVE_FOLDER : prop_().getProperty('TEST_FOLDER')).createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return file.getUrl();
 }
 function remove_(p, me) {
-  const r = lock_(() => { const x = find_(p.id); sh_(SH_DOC).deleteRow(x.at); return x.r; });
+  // ลบถาวรได้เฉพาะฉบับที่ยกเลิกแล้ว (ถ้าเป็นฉบับล่าสุดของประเภท เลขจะถูกใช้ซ้ำ)
+  const r = lock_(() => { const x = find_(p.id); if (!gone_(x.r)) throw new Error('ยกเลิกหนังสือก่อน แล้วจึงลบถาวรได้'); sh_(SH_DOC).deleteRow(x.at); return x.r; });
   try { if (r[D.CAL] && isLive_()) { const ev = CalendarApp.getDefaultCalendar().getEventById(String(r[D.CAL])); if (ev) ev.deleteEvent(); } } catch (e) {}
   act_(me, 'ลบ' + r[D.TYPE], r[D.NO], r[D.SUBJ] + (link_(r[D.FILE]) ? ' · ไฟล์ ' + link_(r[D.FILE]) : ''));
   return {};
@@ -329,7 +407,7 @@ function mail_(to, subject, rows, link) {
 function calendar_(r, emails) {
   const id = String(r[D.CAL] || '');
   if (!isLive_()) return id;
-  const cal = CalendarApp.getDefaultCalendar(), want = r[D.TYPE] === 'หนังสือรับ' && r[D.A1];
+  const cal = CalendarApp.getDefaultCalendar(), want = r[D.TYPE] === 'หนังสือรับ' && r[D.A1] && !gone_(r);
   let ev = null;
   if (id) { try { ev = cal.getEventById(id); } catch (e) {} }
   if (!want) { if (ev) ev.deleteEvent(); return ''; }
@@ -351,7 +429,7 @@ function adminInfo_() {
   const views = k > 0 ? v.getRange(n - k + 1, 1, k, 3).getDisplayValues().reverse().map(r => ({ at: r[0], who: r[1], what: r[2] })) : [];
   const a = ss_().getSheetByName(SH_ACT), an = a ? a.getLastRow() : 0, ak = Math.min(100, an - 1);
   const acts = ak > 0 ? a.getRange(an - ak + 1, 1, ak, 5).getDisplayValues().reverse().map(r => ({ at: r[0], who: r[1], what: r[2], no: r[3], detail: r[4] })) : [];
-  return { teachers: teachers_(), views, acts, sheet: 'https://docs.google.com/spreadsheets/d/' + ss_().getId(), live: isLive_() };
+  return { teachers: teachers_(), views, acts, sheet: 'https://docs.google.com/spreadsheets/d/' + ss_().getId(), live: isLive_(), auto: prop_().getProperty('BACKUP_ON') === '1', last: prop_().getProperty('BACKUP_LAST') || '' };
 }
 function rowAt_(s, id) { const i = rows_(s, 1).findIndex(r => String(r[0]) === String(id)); if (i < 0) throw new Error('ไม่พบรายการนี้'); return i + 2; }
 function setType_(p, me) {
@@ -413,10 +491,39 @@ function delTeacher_(p, me) {
   act_(me, 'ลบรายชื่อครู', '', t.name);
   return {};
 }
-function backup_(p, me) {
-  const c = ss_().copy('สำรอง — ทะเบียนสารบรรณ ' + Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HHmm'));
-  const t = c.getSheetByName(SH_TEACHER);
+/* สำรองข้อมูล: คัดลอกทั้งชีตไปโฟลเดอร์ "สำรอง — ทะเบียนสารบรรณ" ใน Drive ของบัญชีสารบรรณ (ไม่รวมรหัสผ่านเดิม)
+ * ทุกคืนราวตี 2 · คืนไหนทะเบียนไม่เปลี่ยน ไม่ทำซ้ำ · เก็บ 30 ชุดล่าสุด ชุดเก่ากว่าย้ายไปถังขยะ */
+const BK_NAME = 'สำรอง — ทะเบียนสารบรรณ', BK_KEEP = 30;
+function setupBackup() {
+  ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'nightlyBackup') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('nightlyBackup').timeBased().everyDays(1).atHour(2).inTimezone(TZ).create();
+  prop_().setProperty('BACKUP_ON', '1');
+  ensureHead_();
+  const c = copyNow_();
+  Logger.log('ตั้งสำรองทุกคืนแล้ว · สำรองชุดแรก: ' + c.getName() + '\nขั้นต่อไป: Deploy → Manage deployments → เวอร์ชันใหม่');
+}
+function bkFolder_() {
+  const pr = prop_(), id = pr.getProperty('BACKUP_FOLDER');
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  const f = DriveApp.createFolder(BK_NAME); pr.setProperty('BACKUP_FOLDER', f.getId()); return f;
+}
+function copyNow_() {
+  const at = stamp_(), c = ss_().copy(BK_NAME + ' ' + at.slice(0, 16).replace(':', '.')), t = c.getSheetByName(SH_TEACHER);
   if (t && t.getLastRow() > 1) t.getRange(2, 5, t.getLastRow() - 1, 1).clearContent();
+  const f = bkFolder_(), old = [];
+  DriveApp.getFileById(c.getId()).moveTo(f);
+  prop_().setProperty('BACKUP_LAST', at);
+  const it = f.getFiles(); while (it.hasNext()) { const x = it.next(); if (x.getName().indexOf(BK_NAME) === 0) old.push(x); }
+  old.sort((a, b) => b.getDateCreated() - a.getDateCreated()).slice(BK_KEEP).forEach(x => x.setTrashed(true));
+  return c;
+}
+function nightlyBackup() {
+  if (!isLive_()) return;
+  const last = prop_().getProperty('BACKUP_LAST') || '', mod = stampOf_(DriveApp.getFileById(LIVE_SHEET).getLastUpdated());
+  if (!last || mod > last) copyNow_();
+}
+function backup_(p, me) {
+  const c = copyNow_();
   act_(me, 'สำรองข้อมูล', '', c.getName());
   return { name: c.getName(), url: c.getUrl() };
 }
